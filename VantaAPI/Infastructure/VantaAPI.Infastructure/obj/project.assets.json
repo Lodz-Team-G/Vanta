@@ -1,0 +1,120 @@
+{
+  "version": 3,
+  "targets": {
+    "net9.0": {
+      "VantaAPI.Application/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "VantaAPI.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/VantaAPI.Application.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/VantaAPI.Application.dll": {}
+        }
+      },
+      "VantaAPI.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "compile": {
+          "bin/placeholder/VantaAPI.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/VantaAPI.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "VantaAPI.Application/1.0.0": {
+      "type": "project",
+      "path": "../../Core/VantaAPI.Application/VantaAPI.Application.csproj",
+      "msbuildProject": "../../Core/VantaAPI.Application/VantaAPI.Application.csproj"
+    },
+    "VantaAPI.Domain/1.0.0": {
+      "type": "project",
+      "path": "../../Core/VanfaAPI.Domain/VantaAPI.Domain.csproj",
+      "msbuildProject": "../../Core/VanfaAPI.Domain/VantaAPI.Domain.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net9.0": [
+      "VantaAPI.Application >= 1.0.0"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\MSI\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Infastructure\\VantaAPI.Infastructure\\VantaAPI.Infastructure.csproj",
+      "projectName": "VantaAPI.Infastructure",
+      "projectPath": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Infastructure\\VantaAPI.Infastructure\\VantaAPI.Infastructure.csproj",
+      "packagesPath": "C:\\Users\\MSI\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Infastructure\\VantaAPI.Infastructure\\obj\\",
+      "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
+      "configFilePaths": [
+        "C:\\Users\\MSI\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+      ],
+      "originalTargetFrameworks": [
+        "net9.0"
+      ],
+      "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "projectReferences": {
+            "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Core\\VantaAPI.Application\\VantaAPI.Application.csproj": {
+              "projectPath": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Core\\VantaAPI.Application\\VantaAPI.Application.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "9.0.300"
+    },
+    "frameworks": {
+      "net9.0": {
+        "targetAlias": "net9.0",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          }
+        },
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

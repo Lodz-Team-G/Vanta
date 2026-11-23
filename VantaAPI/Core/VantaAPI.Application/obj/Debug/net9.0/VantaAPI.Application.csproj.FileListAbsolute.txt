@@ -1,0 +1,16 @@
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\bin\Debug\net9.0\VantaAPI.Application.deps.json
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\bin\Debug\net9.0\VantaAPI.Application.dll
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\bin\Debug\net9.0\VantaAPI.Application.pdb
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\bin\Debug\net9.0\VantaAPI.Domain.dll
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\bin\Debug\net9.0\VantaAPI.Domain.pdb
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\obj\Debug\net9.0\VantaAPI.Application.csproj.AssemblyReference.cache
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\obj\Debug\net9.0\VantaAPI.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\obj\Debug\net9.0\VantaAPI.Application.AssemblyInfoInputs.cache
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\obj\Debug\net9.0\VantaAPI.Application.AssemblyInfo.cs
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\obj\Debug\net9.0\VantaAPI.Application.csproj.CoreCompileInputs.cache
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\obj\Debug\net9.0\VantaAPI.Application.sourcelink.json
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\obj\Debug\net9.0\VantaAPI.A1BA1DB7.Up2Date
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\obj\Debug\net9.0\VantaAPI.Application.dll
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\obj\Debug\net9.0\refint\VantaAPI.Application.dll
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\obj\Debug\net9.0\VantaAPI.Application.pdb
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VantaAPI.Application\obj\Debug\net9.0\ref\VantaAPI.Application.dll

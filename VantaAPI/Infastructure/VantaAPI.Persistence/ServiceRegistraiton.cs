@@ -1,0 +1,26 @@
+﻿using ECommerce.Persistence;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using VantaAPI.Application.Abstraction;
+using VantaAPI.Persistence.Concretes;
+using VantaAPI.Persistence.Contexts;
+
+namespace VantaAPI.Persistence
+{
+    public static class ServiceRegistraiton
+    {
+
+        public static void AddPersistenceServices(this IServiceCollection serviceCollection)
+        {
+            serviceCollection.AddSingleton<IUserService, UserService>();
+            serviceCollection.AddDbContext<VantaAPIbContexts>(options => options.UseNpgsql(Configuration.ConnectionString));
+        }
+    }
+}

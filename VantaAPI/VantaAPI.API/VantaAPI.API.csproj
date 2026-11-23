@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>4b9a4253-27e5-4317-b8ba-1016ba0966fd</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.8" />
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.22.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core\VantaAPI.Application\VantaAPI.Application.csproj" />
+    <ProjectReference Include="..\Infastructure\VantaAPI.Infastructure\VantaAPI.Infastructure.csproj" />
+    <ProjectReference Include="..\Infastructure\VantaAPI.Persistence\VantaAPI.Persistence.csproj" />
+  </ItemGroup>
+
+</Project>

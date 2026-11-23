@@ -1,0 +1,12 @@
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\bin\Debug\net9.0\VantaAPI.Domain.deps.json
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\bin\Debug\net9.0\VantaAPI.Domain.dll
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\bin\Debug\net9.0\VantaAPI.Domain.pdb
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9.0\VantaAPI.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9.0\VantaAPI.Domain.AssemblyInfoInputs.cache
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9.0\VantaAPI.Domain.AssemblyInfo.cs
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9.0\VantaAPI.Domain.csproj.CoreCompileInputs.cache
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9.0\VantaAPI.Domain.sourcelink.json
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9.0\VantaAPI.Domain.dll
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9.0\refint\VantaAPI.Domain.dll
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9.0\VantaAPI.Domain.pdb
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9.0\ref\VantaAPI.Domain.dll

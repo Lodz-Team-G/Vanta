@@ -9,18 +9,34 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using VantaAPI.Application.Abstraction;
+using VantaAPI.Application.Repositories;
 using VantaAPI.Persistence.Concretes;
 using VantaAPI.Persistence.Contexts;
+using VantaAPI.Persistence.Repository;
 
 namespace VantaAPI.Persistence
 {
     public static class ServiceRegistraiton
     {
-
-        public static void AddPersistenceServices(this IServiceCollection serviceCollection)
+        public static void AddPersistenceServices(
+    this IServiceCollection serviceCollection,
+    IConfiguration configuration)
         {
-            serviceCollection.AddSingleton<IUserService, UserService>();
-            serviceCollection.AddDbContext<VantaAPIbContexts>(options => options.UseNpgsql(Configuration.ConnectionString));
+            serviceCollection.AddDbContext<VantaAPIbContexts>(
+                options => options.UseNpgsql(
+                    configuration.GetConnectionString("PostgreSQL")));
+
+            serviceCollection.AddScoped<IUserService, UserService>();
+
+            serviceCollection.AddScoped<IUserReadRepository, UserReadRepository>();
+            serviceCollection.AddScoped<IUserWriteRepository, UserWriteRepository>();
+
+            serviceCollection.AddScoped<IProductsReadRepository, ProductReadRepository>();
+            serviceCollection.AddScoped<IProductWriteRepository, ProductWriteRepository>();
+
+            serviceCollection.AddScoped<IOrderReadRepository, OrderReadRepository>();
+            serviceCollection.AddScoped<IOrderWriteRepository, OrderWriteRepository>();
         }
+
     }
 }

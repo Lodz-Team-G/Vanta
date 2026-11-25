@@ -8,7 +8,7 @@ using VantaAPI.Domain.Entities;
 
 namespace VantaAPI.Persistence.Contexts
 {
-    internal class VantaAPIbContexts : DbContext
+    public class VantaAPIbContexts : DbContext
     {
         public VantaAPIbContexts(DbContextOptions options) : base(options)
         {

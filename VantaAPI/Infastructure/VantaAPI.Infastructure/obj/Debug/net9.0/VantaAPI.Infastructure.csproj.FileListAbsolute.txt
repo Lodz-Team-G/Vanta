@@ -16,3 +16,5 @@ C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Infastructure\VantaAPI.Infastructur
 C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Infastructure\VantaAPI.Infastructure\obj\Debug\net9.0\refint\VantaAPI.Infastructure.dll
 C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Infastructure\VantaAPI.Infastructure\obj\Debug\net9.0\VantaAPI.Infastructure.pdb
 C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Infastructure\VantaAPI.Infastructure\obj\Debug\net9.0\ref\VantaAPI.Infastructure.dll
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Infastructure\VantaAPI.Infastructure\bin\Debug\net9.0\VantaAPI.Infastructure.runtimeconfig.json
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Infastructure\VantaAPI.Infastructure\obj\Debug\net9.0\VantaAPI.Infastructure.genruntimeconfig.cache

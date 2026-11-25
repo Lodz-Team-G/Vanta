@@ -16,3 +16,5 @@ C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Infastructure\VantaAPI.Persistence\
 C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Infastructure\VantaAPI.Persistence\obj\Debug\net9.0\refint\VantaAPI.Persistence.dll
 C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Infastructure\VantaAPI.Persistence\obj\Debug\net9.0\VantaAPI.Persistence.pdb
 C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Infastructure\VantaAPI.Persistence\obj\Debug\net9.0\ref\VantaAPI.Persistence.dll
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Infastructure\VantaAPI.Persistence\bin\Debug\net9.0\VantaAPI.Persistence.runtimeconfig.json
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Infastructure\VantaAPI.Persistence\obj\Debug\net9.0\VantaAPI.Persistence.genruntimeconfig.cache

@@ -10,3 +10,6 @@ C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9
 C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9.0\refint\VantaAPI.Domain.dll
 C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9.0\VantaAPI.Domain.pdb
 C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9.0\ref\VantaAPI.Domain.dll
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9.0\VantaAPI.Domain.csproj.AssemblyReference.cache
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\bin\Debug\net9.0\VantaAPI.Domain.runtimeconfig.json
+C:\Users\MSI\Documents\GitHub\Vanta\VantaAPI\Core\VanfaAPI.Domain\obj\Debug\net9.0\VantaAPI.Domain.genruntimeconfig.cache

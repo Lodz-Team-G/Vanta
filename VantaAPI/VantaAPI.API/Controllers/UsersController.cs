@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using VantaAPI.Application.Abstraction;
+using VantaAPI.Application.Repositories;
+using VantaAPI.Domain.Entities;
 using VantaAPI.Persistence.Concretes;
 
 namespace VantaAPI.API.Controllers
@@ -9,16 +11,28 @@ namespace VantaAPI.API.Controllers
     [ApiController]
     public class UsersController : ControllerBase
     {
-        private readonly IUserService _userService;
+        readonly private IUserReadRepository _userReadRepository;
+        readonly private IUserWriteRepository _userWriteRepository;  
 
-        public UsersController(IUserService userService) 
+
+
+        public UsersController(IUserWriteRepository userWriteRepository, IUserReadRepository userReadRepository) 
         {
-            _userService = userService; 
+            _userReadRepository = userReadRepository;
+            _userWriteRepository = userWriteRepository;
         }
-        public IActionResult GetUser() 
+
+        public async Task GetUser() 
         {
-            _userService.GetUsers();
-            return Ok();
+            await _userWriteRepository.AddAsync(new User
+            {
+                Id = Guid.NewGuid(),
+                FirstName = "Emir",
+                LastName = "Yilmaz",
+                Email = "test@gmail.com"
+            });
+
+            await _userWriteRepository.SaveAsync();
         }
 
     }

@@ -4,6 +4,8 @@ import { Components } from './admin/admin-layout/components/components';
 import { AdminLayout } from './admin/admin-layout/admin-layout';
 import { Admin } from './admin/admin';
 
+declare var $: any;
+
 
 @Component({
   selector: 'app-root',
@@ -15,6 +17,8 @@ export class App  implements  OnInit
 {
   ngOnInit(): void {
     alert("ksdls");
+    
+    $.get("https://localhost:7165/api/users")
   }
   protected readonly title = signal('VantaClient');
 }

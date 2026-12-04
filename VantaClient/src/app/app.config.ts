@@ -10,6 +10,6 @@ export const appConfig: ApplicationConfig = {
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes), provideClientHydration(withEventReplay()),
     provideHttpClient(withFetch()),
-    { provide: 'baseUrl', useValue: 'https://localhost:7165/api' }
+    { provide: 'baseUrl', useValue: 'https://vanta-api-8pf6.onrender.com/api' }
   ]
 };

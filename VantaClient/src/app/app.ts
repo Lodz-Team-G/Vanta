@@ -11,7 +11,8 @@ declare var $: any;
   selector: 'app-root',
   imports: [RouterOutlet, Components, AdminLayout, Admin, RouterLink],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
+  providers: [{provide: "baseUrl", useValue: "https://localhost:7165", multi:true},]
 })
 export class App  implements  OnInit 
 {

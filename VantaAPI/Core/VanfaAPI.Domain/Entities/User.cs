@@ -15,5 +15,6 @@ namespace VantaAPI.Domain.Entities
         public string Email { get; set; }
 
         public ICollection<Order> Orders { get; set; }
+        public ICollection<Address> Addresses { get; set; }
     }
 }

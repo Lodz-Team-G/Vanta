@@ -7,7 +7,7 @@ using VantaAPI.Domain.Entities;
 
 namespace VantaAPI.Application.Repositories
 {
-    public interface IProductsReadRepository : IReadRepository<Product>
+    public interface IProductReadRepository : IReadRepository<Product>
     {
     }
 }

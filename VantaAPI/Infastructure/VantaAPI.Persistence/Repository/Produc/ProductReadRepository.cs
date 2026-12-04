@@ -5,7 +5,7 @@ using VantaAPI.Persistence.Contexts;
 namespace VantaAPI.Persistence.Repository
 {
     public class ProductReadRepository
-        : ReadRepository<Product>, IProductsReadRepository
+        : ReadRepository<Product>, IProductReadRepository
     {
         public ProductReadRepository(VantaAPIbContexts context)
             : base(context)

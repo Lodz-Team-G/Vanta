@@ -17,5 +17,8 @@ namespace VantaAPI.Persistence.Contexts
         public DbSet<Product> Products { get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<Order> Orders { get; set; }
+        public DbSet<Address> Address { get; set; }
+        public DbSet<ProductImage> ProductImages { get; set; }
+        public DbSet<ProductModel> ProductModels { get; set; }
     }
 }

@@ -1,4 +1,6 @@
 using VantaAPI.Persistence;
+using Microsoft.EntityFrameworkCore;
+using VantaAPI.Persistence.Contexts;
 
 var builder = WebApplication.CreateBuilder(args);
 

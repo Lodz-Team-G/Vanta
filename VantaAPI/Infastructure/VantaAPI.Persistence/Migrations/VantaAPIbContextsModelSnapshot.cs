@@ -156,7 +156,7 @@ namespace VantaAPI.Persistence.Migrations
 
                     b.HasIndex("ProductID");
 
-                    b.ToTable("ProductImage");
+                    b.ToTable("ProductImages");
                 });
 
             modelBuilder.Entity("VantaAPI.Domain.Entities.ProductModel", b =>
@@ -183,7 +183,7 @@ namespace VantaAPI.Persistence.Migrations
                     b.HasIndex("ProductId")
                         .IsUnique();
 
-                    b.ToTable("ProductModel");
+                    b.ToTable("ProductModels");
                 });
 
             modelBuilder.Entity("VantaAPI.Domain.Entities.User", b =>

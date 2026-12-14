@@ -22,24 +22,45 @@ namespace VantaAPI.Persistence.Repository
 
         public DbSet<T> Table => _context.Set<T>();
 
-        public IQueryable<T> GetAll()
+        public IQueryable<T> GetAll(bool tracking = true)
         {
-            return Table;
+            var query = Table.AsQueryable();
+            if (!tracking) 
+            {
+                query = query.AsNoTracking();
+            }
+            return query;
         }
 
-        public async Task<T>  GetByIdAsync(string id)
+        public async Task<T>  GetByIdAsync(string id, bool tracking = true)
         {
-            return  await Table.FindAsync(Guid.Parse(id));
+            var query = Table.AsQueryable();
+            if (!tracking)
+            {
+                query = query.AsNoTracking();
+            }
+            return  await query.FirstOrDefaultAsync(data => data.Id == Guid.Parse(id));
         }
 
-        public async Task<T> GetSingleAsync(Expression<Func<T, bool>> expression)
+        public async Task<T> GetSingleAsync(Expression<Func<T, bool>> expression, bool tracking = true)
         {
-            return await Table.FirstOrDefaultAsync(expression);
+            var query =  Table.AsQueryable();
+            if(tracking == false) 
+            {
+                query = query.AsNoTracking();
+            }
+
+            return await query.FirstOrDefaultAsync();
         }
 
-        public IQueryable<T> GetWhere(Expression<Func<T, bool>> expression)
+        public IQueryable<T> GetWhere(Expression<Func<T, bool>> expression, bool tracking = true)
         {
-            return Table.Where(expression);
+            var query = Table.Where(expression);
+            if (!tracking)
+            {
+                query = query.AsNoTracking();
+            }
+            return query;
         }
     }
 }

@@ -11,9 +11,9 @@ namespace VantaAPI.Application.Repositories
 {
     public interface IReadRepository<T> : IRepository<T> where T : BaseEntity
     {
-        Task<T> GetByIdAsync(string id);
-        Task<T> GetSingleAsync(Expression<Func<T, bool>> expression);
-        IQueryable<T> GetWhere(Expression<Func<T, bool>> expression);
-        IQueryable<T> GetAll();
+        Task<T> GetByIdAsync(string id, bool tracking = true);
+        Task<T> GetSingleAsync(Expression<Func<T, bool>> expression, bool tracking = true);
+        IQueryable<T> GetWhere(Expression<Func<T, bool>> expression, bool tracking = true);
+        IQueryable<T> GetAll(bool tracking = true);
     }
 }

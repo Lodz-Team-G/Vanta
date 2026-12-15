@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{CAF188B3-979F-4374-859B-B8E7B860E37E}|VantaAPI.API\\VantaAPI.API.csproj|c:\\users\\msi\\documents\\github\\vanta\\vantaapi\\vantaapi.api\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CAF188B3-979F-4374-859B-B8E7B860E37E}|VantaAPI.API\\VantaAPI.API.csproj|solutionrelative:vantaapi.api\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FE2A7D3F-CF1D-4506-9132-096A0F49B271}|Core\\VanfaAPI.Domain\\VantaAPI.Domain.csproj|c:\\users\\msi\\documents\\github\\vanta\\vantaapi\\core\\vanfaapi.domain\\entities\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FE2A7D3F-CF1D-4506-9132-096A0F49B271}|Core\\VanfaAPI.Domain\\VantaAPI.Domain.csproj|solutionrelative:core\\vanfaapi.domain\\entities\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{CD1735C7-7813-4CB1-9834-8F0D8D67B1C4}|Infastructure\\VantaAPI.Persistence\\VantaAPI.Persistence.csproj|c:\\users\\msi\\documents\\github\\vanta\\vantaapi\\infastructure\\vantaapi.persistence\\contexts\\vantaapibcontexts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CD1735C7-7813-4CB1-9834-8F0D8D67B1C4}|Infastructure\\VantaAPI.Persistence\\VantaAPI.Persistence.csproj|solutionrelative:infastructure\\vantaapi.persistence\\contexts\\vantaapibcontexts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -39,20 +47,12 @@
       "RelativeMoniker": "D:0:0:{FE2A7D3F-CF1D-4506-9132-096A0F49B271}|Core\\VanfaAPI.Domain\\VantaAPI.Domain.csproj|solutionrelative:core\\vanfaapi.domain\\entities\\productmodel.cs||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CAF188B3-979F-4374-859B-B8E7B860E37E}|VantaAPI.API\\VantaAPI.API.csproj|c:\\users\\msi\\documents\\github\\vanta\\vantaapi\\vantaapi.api\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CAF188B3-979F-4374-859B-B8E7B860E37E}|VantaAPI.API\\VantaAPI.API.csproj|solutionrelative:vantaapi.api\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{F2C0142C-E9EE-4B18-BC38-66F812A9B007}|Core\\VantaAPI.Application\\VantaAPI.Application.csproj|c:\\users\\msi\\documents\\github\\vanta\\vantaapi\\core\\vantaapi.application\\viewmodels\\products\\vm_update_product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F2C0142C-E9EE-4B18-BC38-66F812A9B007}|Core\\VantaAPI.Application\\VantaAPI.Application.csproj|solutionrelative:core\\vantaapi.application\\viewmodels\\products\\vm_update_product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F2C0142C-E9EE-4B18-BC38-66F812A9B007}|Core\\VantaAPI.Application\\VantaAPI.Application.csproj|c:\\users\\msi\\documents\\github\\vanta\\vantaapi\\core\\vantaapi.application\\viewmodels\\products\\vm_create_product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F2C0142C-E9EE-4B18-BC38-66F812A9B007}|Core\\VantaAPI.Application\\VantaAPI.Application.csproj|solutionrelative:core\\vantaapi.application\\viewmodels\\products\\vm_create_product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FE2A7D3F-CF1D-4506-9132-096A0F49B271}|Core\\VanfaAPI.Domain\\VantaAPI.Domain.csproj|c:\\users\\msi\\documents\\github\\vanta\\vantaapi\\core\\vanfaapi.domain\\entities\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FE2A7D3F-CF1D-4506-9132-096A0F49B271}|Core\\VanfaAPI.Domain\\VantaAPI.Domain.csproj|solutionrelative:core\\vanfaapi.domain\\entities\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F2C0142C-E9EE-4B18-BC38-66F812A9B007}|Core\\VantaAPI.Application\\VantaAPI.Application.csproj|c:\\users\\msi\\documents\\github\\vanta\\vantaapi\\core\\vantaapi.application\\repositories\\products\\iproductwriterepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -153,7 +153,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 29,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Document",
@@ -170,7 +170,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "20261214161007_mig3.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Infastructure\\VantaAPI.Persistence\\Migrations\\20261214161007_mig3.cs",
               "RelativeDocumentMoniker": "Infastructure\\VantaAPI.Persistence\\Migrations\\20261214161007_mig3.cs",
@@ -178,12 +178,11 @@
               "RelativeToolTip": "Infastructure\\VantaAPI.Persistence\\Migrations\\20261214161007_mig3.cs",
               "ViewState": "AgIAAH4AAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-14T16:10:08.133Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T16:10:08.133Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "IReadRepository.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Core\\VantaAPI.Application\\Repositories\\IReadRepository.cs",
               "RelativeDocumentMoniker": "Core\\VantaAPI.Application\\Repositories\\IReadRepository.cs",
@@ -195,7 +194,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "ReadRepository.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Infastructure\\VantaAPI.Persistence\\Repository\\ReadRepository.cs",
               "RelativeDocumentMoniker": "Infastructure\\VantaAPI.Persistence\\Repository\\ReadRepository.cs",
@@ -219,7 +218,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "VM_Update_Product.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Core\\VantaAPI.Application\\ViewModels\\Products\\VM_Update_Product.cs",
               "RelativeDocumentMoniker": "Core\\VantaAPI.Application\\ViewModels\\Products\\VM_Update_Product.cs",
@@ -231,15 +230,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 0,
               "Title": "ProductController.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\VantaAPI.API\\Controllers\\ProductController.cs",
               "RelativeDocumentMoniker": "VantaAPI.API\\Controllers\\ProductController.cs",
               "ToolTip": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\VantaAPI.API\\Controllers\\ProductController.cs",
               "RelativeToolTip": "VantaAPI.API\\Controllers\\ProductController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEEAAAA0AAAAAAAAAA==",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAowEEAAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T10:39:47.681Z"
+              "WhenOpened": "2026-12-04T10:39:47.681Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -267,7 +267,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "VM_Create_Product.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Core\\VantaAPI.Application\\ViewModels\\Products\\VM_Create_Product.cs",
               "RelativeDocumentMoniker": "Core\\VantaAPI.Application\\ViewModels\\Products\\VM_Create_Product.cs",
@@ -279,7 +279,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "ProductModel.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Core\\VanfaAPI.Domain\\Entities\\ProductModel.cs",
               "RelativeDocumentMoniker": "Core\\VanfaAPI.Domain\\Entities\\ProductModel.cs",
@@ -291,19 +291,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 1,
               "Title": "Product.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Core\\VanfaAPI.Domain\\Entities\\Product.cs",
               "RelativeDocumentMoniker": "Core\\VanfaAPI.Domain\\Entities\\Product.cs",
               "ToolTip": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Core\\VanfaAPI.Domain\\Entities\\Product.cs",
               "RelativeToolTip": "Core\\VanfaAPI.Domain\\Entities\\Product.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA4AAAAnAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T10:10:51.361Z"
+              "WhenOpened": "2026-12-04T10:10:51.361Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "ProductImage.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Core\\VanfaAPI.Domain\\Entities\\ProductImage.cs",
               "RelativeDocumentMoniker": "Core\\VanfaAPI.Domain\\Entities\\ProductImage.cs",
@@ -315,7 +316,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "Address.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Core\\VanfaAPI.Domain\\Entities\\Address.cs",
               "RelativeDocumentMoniker": "Core\\VanfaAPI.Domain\\Entities\\Address.cs",
@@ -507,7 +508,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "VantaAPIbContexts.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Infastructure\\VantaAPI.Persistence\\Contexts\\VantaAPIbContexts.cs",
               "RelativeDocumentMoniker": "Infastructure\\VantaAPI.Persistence\\Contexts\\VantaAPIbContexts.cs",
@@ -552,7 +553,8 @@
               "RelativeToolTip": "Infastructure\\VantaAPI.Persistence\\Concetes\\UserService.cs",
               "ViewState": "AgIAAAMAAAAAAAAAAIBJwA8AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-22T20:12:38.763Z"
+              "WhenOpened": "2026-11-22T20:12:38.763Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -568,7 +570,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "User.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Core\\VanfaAPI.Domain\\Entities\\User.cs",
               "RelativeDocumentMoniker": "Core\\VanfaAPI.Domain\\Entities\\User.cs",
@@ -580,7 +582,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "BaseEntity.cs",
               "DocumentMoniker": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\Core\\VanfaAPI.Domain\\Entities\\Common\\BaseEntity.cs",
               "RelativeDocumentMoniker": "Core\\VanfaAPI.Domain\\Entities\\Common\\BaseEntity.cs",

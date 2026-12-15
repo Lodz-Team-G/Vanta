@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VantaAPI.Persistence")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c264016828fc0e7609bd47fe2ba19ce376edcb1f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6dbc3e38c27edff00dcc1153a33185cef1dc5847")]
 [assembly: System.Reflection.AssemblyProductAttribute("VantaAPI.Persistence")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VantaAPI.Persistence")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

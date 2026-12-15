@@ -1,6 +1,5 @@
 <div class="customer-page">
 
-  <!-- Page Header -->
   <div class="page-header">
 
     <div>
@@ -24,7 +23,6 @@
 
   </div>
 
-  <!-- Statistics -->
   <div class="stats-grid">
 
     <div class="stat-card">
@@ -131,7 +129,6 @@
 
         </ng-container>
 
-        <!-- Email Column -->
         <ng-container matColumnDef="email">
 
           <th mat-header-cell *matHeaderCellDef mat-sort-header>
@@ -147,7 +144,6 @@
 
         </ng-container>
 
-        <!-- Created Date Column -->
         <ng-container matColumnDef="createdDate">
 
           <th mat-header-cell *matHeaderCellDef mat-sort-header>
@@ -162,7 +158,6 @@
 
         </ng-container>
 
-        <!-- Table Rows -->
         <tr mat-header-row
             *matHeaderRowDef="displayedColumns">
         </tr>
@@ -172,7 +167,6 @@
             class="customer-row">
         </tr>
 
-        <!-- Empty State -->
         <tr *matNoDataRow>
           <td [attr.colspan]="displayedColumns.length">
 

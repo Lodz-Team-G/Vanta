@@ -1,0 +1,86 @@
+.navbar {
+  background-color: #090d13 !important;
+  border-bottom: 1px solid #252b35;
+}
+
+.navbar-brand {
+  color: #f4f4f4;
+
+  img {
+    height: 32px;
+    width: auto;
+  }
+}
+
+.navbar .nav-link {
+  color: #959ba5;
+
+  &:hover,
+  &:focus {
+    color: #76bfc4;
+  }
+
+  &.active {
+    color: #f4f4f4;
+  }
+
+  &.disabled {
+    color: #414750;
+  }
+}
+
+.dropdown-menu {
+  background-color: #111720;
+  border-color: #292f38;
+}
+
+.dropdown-item {
+  color: #959ba5;
+
+  &:hover,
+  &:focus {
+    background-color: #1b2530;
+    color: #76bfc4;
+  }
+}
+
+.dropdown-divider {
+  border-color: #292f38;
+}
+
+.form-control {
+  background-color: #111720;
+  border-color: #292f38;
+  color: #f4f4f4;
+
+  &::placeholder {
+    color: #717780;
+  }
+
+  &:focus {
+    background-color: #111720;
+    border-color: #76bfc4;
+    color: #f4f4f4;
+    box-shadow: none;
+  }
+}
+
+.btn-outline-success {
+  color: #76bfc4;
+  border-color: #76bfc4;
+
+  &:hover,
+  &:active {
+    background-color: #76bfc4;
+    border-color: #76bfc4;
+    color: #090d13;
+  }
+}
+
+.navbar-toggler {
+  border-color: #292f38;
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}

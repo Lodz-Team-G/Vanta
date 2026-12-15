@@ -68,6 +68,60 @@ namespace VantaAPI.Persistence.Migrations
                     b.ToTable("Address");
                 });
 
+            modelBuilder.Entity("VantaAPI.Domain.Entities.Cart", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("Carts");
+                });
+
+            modelBuilder.Entity("VantaAPI.Domain.Entities.CartItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CartId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("CartId", "ProductId")
+                        .IsUnique();
+
+                    b.ToTable("CartItems");
+                });
+
             modelBuilder.Entity("VantaAPI.Domain.Entities.Order", b =>
                 {
                     b.Property<Guid>("Id")
@@ -229,6 +283,36 @@ namespace VantaAPI.Persistence.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("VantaAPI.Domain.Entities.Cart", b =>
+                {
+                    b.HasOne("VantaAPI.Domain.Entities.User", "User")
+                        .WithOne("Cart")
+                        .HasForeignKey("VantaAPI.Domain.Entities.Cart", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("VantaAPI.Domain.Entities.CartItem", b =>
+                {
+                    b.HasOne("VantaAPI.Domain.Entities.Cart", "Cart")
+                        .WithMany("CartItems")
+                        .HasForeignKey("CartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("VantaAPI.Domain.Entities.Product", "Product")
+                        .WithMany("CartItems")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cart");
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("VantaAPI.Domain.Entities.Order", b =>
                 {
                     b.HasOne("VantaAPI.Domain.Entities.User", "User")
@@ -269,6 +353,11 @@ namespace VantaAPI.Persistence.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("VantaAPI.Domain.Entities.Cart", b =>
+                {
+                    b.Navigation("CartItems");
+                });
+
             modelBuilder.Entity("VantaAPI.Domain.Entities.Order", b =>
                 {
                     b.Navigation("Products");
@@ -276,6 +365,8 @@ namespace VantaAPI.Persistence.Migrations
 
             modelBuilder.Entity("VantaAPI.Domain.Entities.Product", b =>
                 {
+                    b.Navigation("CartItems");
+
                     b.Navigation("ProductImages");
 
                     b.Navigation("ProductModel")
@@ -285,6 +376,8 @@ namespace VantaAPI.Persistence.Migrations
             modelBuilder.Entity("VantaAPI.Domain.Entities.User", b =>
                 {
                     b.Navigation("Addresses");
+
+                    b.Navigation("Cart");
 
                     b.Navigation("Orders");
                 });

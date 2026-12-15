@@ -1,1 +1,57 @@
-<p>home works!</p>
+<section class="collections">
+
+  <div class="section-header">
+    <span class="section-label">EXPLORE COLLECTIONS</span>
+    <h1>Extraordinary. Every day.</h1>
+  </div>
+
+  <div class="category-grid">
+
+    <button mat-button class="category-card"
+            routerLink="/products"
+            [queryParams]="{ category: 'mouse' }">
+      <mat-icon class="category-icon">mouse</mat-icon>
+
+      <div class="category-info">
+        <h3>Mouse</h3>
+        <p>Precision in every move.</p>
+      </div>
+
+      <mat-icon class="arrow">north_east</mat-icon>
+    </button>
+
+    <button mat-button class="category-card"
+            routerLink="/products"
+            [queryParams]="{ category: 'cup' }">
+      <mat-icon class="category-icon">coffee</mat-icon>
+
+      <div class="category-info">
+        <h3>Cup</h3>
+        <p>Enjoy the little moments.</p>
+      </div>
+
+      <mat-icon class="arrow">north_east</mat-icon>
+    </button>
+
+    <button mat-button class="category-card"
+            routerLink="/products"
+            [queryParams]="{ category: 'gaming-desk' }">
+      <mat-icon class="category-icon">desktop_windows</mat-icon>
+
+      <div class="category-info">
+        <h3>Gaming Desk</h3>
+        <p>Elevate your setup.</p>
+      </div>
+
+      <mat-icon class="arrow">north_east</mat-icon>
+    </button>
+
+  </div>
+
+  <div class="empty-collection">
+    <mat-icon>inventory_2</mat-icon>
+    <h2>Something great is coming.</h2>
+    <p>Our collection is coming soon.</p>
+  </div>
+
+</section>

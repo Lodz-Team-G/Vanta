@@ -21,6 +21,8 @@ namespace VantaAPI.Persistence.Contexts
         public DbSet<Address> Address { get; set; }
         public DbSet<ProductImage> ProductImages { get; set; }
         public DbSet<ProductModel> ProductModels { get; set; }
+        public DbSet<Cart> Carts { get; set; }
+        public DbSet<CartItem> CartItems { get; set; }
 
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
@@ -35,6 +37,20 @@ namespace VantaAPI.Persistence.Contexts
                 }
             }
             return base.SaveChangesAsync(cancellationToken);
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+                 modelBuilder.Entity<CartItem>()
+                .HasIndex(x => new { x.CartId, x.ProductId })
+                .IsUnique();
+
+
+                 modelBuilder.Entity<ProductImage>()
+                .HasOne(pi => pi.Product)
+                .WithMany(p => p.ProductImages)
+                .HasForeignKey(pi => pi.ProductID)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

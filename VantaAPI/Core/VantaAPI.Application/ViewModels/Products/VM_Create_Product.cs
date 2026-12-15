@@ -12,5 +12,8 @@ namespace VantaAPI.Application.ViewModels.Products
         public string Description { get; set; }
         public int Stock { get; set; }
         public long Price { get; set; }
+
+        public List<VM_Create_ProductImage> Images { get; set; }
+        = new();
     }
 }

@@ -14,6 +14,7 @@ using VantaAPI.Persistence.Concretes;
 using VantaAPI.Persistence.Contexts;
 using VantaAPI.Persistence.Repository;
 
+
 namespace VantaAPI.Persistence
 {
     public static class ServiceRegistraiton
@@ -33,6 +34,8 @@ namespace VantaAPI.Persistence
 
             serviceCollection.AddScoped<IProductReadRepository, ProductReadRepository>();
             serviceCollection.AddScoped<IProductWriteRepository, ProductWriteRepository>();
+            serviceCollection.AddScoped<IProductImageReadRepository, ProductImageReadRepository>();
+            serviceCollection.AddScoped<IProductImageWriteRepository, ProductImageWriteRepository>();
 
             serviceCollection.AddScoped<IOrderReadRepository, OrderReadRepository>();
             serviceCollection.AddScoped<IOrderWriteRepository, OrderWriteRepository>();

@@ -14,6 +14,10 @@ namespace VantaAPI.Domain.Entities
         public int Stock {  get; set; }
         public long Price { get; set; }
 
+
+        public ICollection<CartItem> CartItems { get; set; }
+            = new List<CartItem>();
+
         public ICollection<ProductImage> ProductImages { get; set; }
         public ProductModel ProductModel { get; set; }
 

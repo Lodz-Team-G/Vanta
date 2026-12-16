@@ -66,8 +66,7 @@
               "RelativeToolTip": "Core\\VantaAPI.Application\\ViewModels\\Products\\VM_Update_Product.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T14:20:14.796Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-16T14:20:14.796Z"
             },
             {
               "$type": "Document",
@@ -79,8 +78,7 @@
               "RelativeToolTip": "Core\\VanfaAPI.Domain\\Entities\\Category.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T14:20:06.442Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-16T14:20:06.442Z"
             },
             {
               "$type": "Document",
@@ -92,8 +90,7 @@
               "RelativeToolTip": "VantaAPI.API\\Controllers\\UsersController.cs",
               "ViewState": "AgIAABkAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T14:15:33.843Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-16T14:15:33.843Z"
             },
             {
               "$type": "Document",
@@ -103,7 +100,7 @@
               "RelativeDocumentMoniker": "VantaAPI.API\\Controllers\\ProductsController.cs",
               "ToolTip": "C:\\Users\\MSI\\Documents\\GitHub\\Vanta\\VantaAPI\\VantaAPI.API\\Controllers\\ProductsController.cs",
               "RelativeToolTip": "VantaAPI.API\\Controllers\\ProductsController.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAkwB8AAAA9AAAAAAAAAA==",
+              "ViewState": "AgIAABcAAAAAAAAAAADwvzYAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-16T13:59:27.8Z",
               "EditorCaption": ""
@@ -118,8 +115,7 @@
               "RelativeToolTip": "VantaAPI.API\\Controllers\\CategoriesController.cs",
               "ViewState": "AgIAABoAAAAAAAAAAAAAABoAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T13:58:08.668Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-16T13:58:08.668Z"
             },
             {
               "$type": "Document",
@@ -131,8 +127,7 @@
               "RelativeToolTip": "Core\\VantaAPI.Application\\Repositories\\Categories\\ICategoryReadRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T13:53:00.545Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-16T13:53:00.545Z"
             },
             {
               "$type": "Document",
@@ -144,8 +139,7 @@
               "RelativeToolTip": "Core\\VantaAPI.Application\\ViewModels\\Products\\VM_Update_Product.Image.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T13:52:31.802Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-16T13:52:31.802Z"
             },
             {
               "$type": "Document",
@@ -157,8 +151,7 @@
               "RelativeToolTip": "Core\\VantaAPI.Application\\ViewModels\\Products\\VM_Create_Product.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T13:52:21.018Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-16T13:52:21.018Z"
             },
             {
               "$type": "Document",
@@ -170,8 +163,7 @@
               "RelativeToolTip": "Core\\VantaAPI.Application\\ViewModels\\Category\\VM_Update_Category.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAALAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T13:51:51.031Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-16T13:51:51.031Z"
             },
             {
               "$type": "Document",
@@ -183,8 +175,7 @@
               "RelativeToolTip": "Core\\VantaAPI.Application\\ViewModels\\Category\\VM_Create_Category.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T13:51:19.22Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-16T13:51:19.22Z"
             },
             {
               "$type": "Document",

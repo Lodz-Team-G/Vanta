@@ -57,7 +57,7 @@ getCategories(): void {
   openCreateProductDialog(): void 
   {
     this.dialog.open(CreateProduct, {
-      width: '100px',
+      width: '300px',
       maxWidth: '95vw'
       });
   }

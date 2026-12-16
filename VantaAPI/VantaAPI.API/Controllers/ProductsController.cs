@@ -40,6 +40,20 @@ namespace VantaAPI.API.Controllers
                 return Ok(products);
         }
 
+        [HttpGet("{id:guid}")]
+        public async Task<IActionResult> GetProductById(Guid id)
+        {
+            var product = await _productReadRepository
+                .GetAll()
+                .Include(p => p.ProductImages)
+                .FirstOrDefaultAsync(p => p.Id == id);
+
+            if (product == null)
+                return NotFound();
+
+            return Ok(product);
+        }
+
         [HttpPost]
         public async Task<IActionResult> Post(VM_Create_Product model)
         {

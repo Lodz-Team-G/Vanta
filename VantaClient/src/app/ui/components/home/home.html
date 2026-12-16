@@ -5,12 +5,12 @@
     <h1>Extraordinary. Every day.</h1>
   </div>
 
-
   <div class="product-grid">
 
     @for (product of products; track product.id) {
 
-      <div class="product-card">
+      <div class="product-card"
+           [routerLink]="['/product', product.id]">
 
         <img
           [src]="product.productImages?.[0]?.url
@@ -32,7 +32,7 @@
   <div class="category-grid">
 
     <button mat-button class="category-card"
-            routerLink="/products"
+            routerLink="/product"
             [queryParams]="{ category: 'mouse' }">
 
       <mat-icon class="category-icon">mouse</mat-icon>
@@ -47,7 +47,7 @@
     </button>
 
     <button mat-button class="category-card"
-            routerLink="/products"
+            routerLink="/product"
             [queryParams]="{ category: 'cup' }">
 
       <mat-icon class="category-icon">coffee</mat-icon>
@@ -80,7 +80,6 @@
 
   </div>
 
-
   @if (products.length === 0) {
 
     <div class="empty-collection">
@@ -91,48 +90,46 @@
 
   }
 
-
-
   <section class="store-rating">
 
-  <div class="rating-left">
+    <div class="rating-left">
 
-    <span class="section-label">
-      THE VANTA EXPERIENCE
-    </span>
+      <span class="section-label">
+        THE VANTA EXPERIENCE
+      </span>
 
-    <h2>4.4 <span>/ 5</span></h2>
+      <h2>4.4 <span>/ 5</span></h2>
 
-    <div class="rating-stars">
-      <mat-icon>star</mat-icon>
-      <mat-icon>star</mat-icon>
-      <mat-icon>star</mat-icon>
-      <mat-icon>star</mat-icon>
-      <mat-icon>star_half</mat-icon>
+      <div class="rating-stars">
+        <mat-icon>star</mat-icon>
+        <mat-icon>star</mat-icon>
+        <mat-icon>star</mat-icon>
+        <mat-icon>star</mat-icon>
+        <mat-icon>star_half</mat-icon>
+      </div>
+
+      <p>Sample store rating</p>
+
     </div>
 
-    <p>Sample store rating</p>
+    <div class="rating-divider"></div>
 
-  </div>
+    <div class="rating-right">
 
-  <div class="rating-divider"></div>
+      <mat-icon class="quote-icon">format_quote</mat-icon>
 
-  <div class="rating-right">
+      <blockquote>
+        With Vanta's AR technology, I can see how
+        products look in my space before placing
+        an order.
+      </blockquote>
 
-    <mat-icon class="quote-icon">format_quote</mat-icon>
+      <span class="review-author">
+        — Akhat (Sample review)
+      </span>
 
-    <blockquote>
-      With Vanta's AR technology, I can see how
-      products look in my space before placing
-      an order.
-    </blockquote>
+    </div>
 
-    <span class="review-author">
-      — Akhat
-    </span>
-
-  </div>
-
-</section>
+  </section>
 
 </section>

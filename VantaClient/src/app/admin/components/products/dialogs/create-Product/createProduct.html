@@ -2,68 +2,93 @@
 
 <mat-dialog-content>
 
-<mat-form-field>
-  <mat-label>Name</mat-label>
-  <input matInput>
-</mat-form-field>
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input matInput [(ngModel)]="name" required>
+  </mat-form-field>
 
+  <mat-form-field>
+    <mat-label>Stock</mat-label>
+    <input matInput
+           type="number"
+           min="0"
+           max="9999"
+           [(ngModel)]="stock">
+  </mat-form-field>
 
-<mat-form-field>
-<mat-label>Stock</mat-label>
-  <input matInput type="number" min="0" max="9999" value="0">
-</mat-form-field>
+  <mat-form-field>
+    <mat-label>Price</mat-label>
+    <input matInput
+           type="number"
+           min="0"
+           [(ngModel)]="price">
+  </mat-form-field>
 
-<mat-form-field>
-<mat-label>Price</mat-label>
-  <input matInput type="number" min="0" max="" value="0">
-</mat-form-field>
+  <mat-form-field>
+    <mat-label>Description</mat-label>
+    <textarea matInput [(ngModel)]="description"></textarea>
+  </mat-form-field>
 
+  <mat-form-field>
+    <mat-label>Category</mat-label>
 
-<mat-form-field>
-  <mat-label>Descritpion</mat-label>
-  <textarea matInput></textarea>
-</mat-form-field>
+    <mat-select [(ngModel)]="categoryId">
 
-<div class="image-upload">
+      @for (category of categories; track category.id) {
+        <mat-option [value]="category.id">
+          {{ category.name }}
+        </mat-option>
+      }
 
-  <label>Product Images</label>
+    </mat-select>
+  </mat-form-field>
 
-  <input
-    type="file"
-    accept="image/*"
-    multiple
-    #fileInput
-    hidden
-    (change)="onFilesSelected($event)"
-  >
+  <div class="image-upload">
 
-  <button mat-stroked-button (click)="fileInput.click()">
-    <mat-icon>add_photo_alternate</mat-icon>
-    Add Images
-  </button>
+    <label>Product Images</label>
 
-  @for (image of selectedImages; track $index) {
-    <div class="selected-image">
+    <input
+      type="file"
+      accept="image/*"
+      multiple
+      #fileInput
+      hidden
+      (change)="onFilesSelected($event)"
+    >
 
-      <span>{{ image.name }}</span>
+    <button mat-stroked-button (click)="fileInput.click()">
+      <mat-icon>add_photo_alternate</mat-icon>
+      Add Images
+    </button>
 
-      <button mat-icon-button (click)="removeImage($index)">
-        <mat-icon>delete</mat-icon>
-      </button>
+    @for (image of selectedImages; track $index) {
 
-    </div>
-  }
+      <div class="selected-image">
 
-</div>
+        <span>{{ image.name }}</span>
+
+        <button mat-icon-button (click)="removeImage($index)">
+          <mat-icon>delete</mat-icon>
+        </button>
+
+      </div>
+
+    }
+
+  </div>
 
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
+
   <button mat-button (click)="close()">
     Cancel
   </button>
 
-  <button mat-flat-button>
+  <button mat-flat-button
+          (click)="createProduct()"
+          [disabled]="!name.trim() || !categoryId || stock < 0 || price < 0">
     Create Product
   </button>
+
 </mat-dialog-actions>

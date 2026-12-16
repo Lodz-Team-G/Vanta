@@ -1,0 +1,171 @@
+@if (loading) {
+
+  <div class="page-status">
+    <mat-icon>hourglass_empty</mat-icon>
+    <p>Loading product...</p>
+  </div>
+
+} @else if (error || !product) {
+
+  <div class="page-status">
+    <mat-icon>error_outline</mat-icon>
+    <h2>Product could not be loaded.</h2>
+
+    <a mat-stroked-button routerLink="/">
+      Back to Home
+    </a>
+  </div>
+
+} @else {
+
+  <section class="product-page">
+
+    <div class="breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <span>Product</span>
+      <span>/</span>
+      <span>{{product.name }}</span>
+    </div>
+
+    <div class="product-layout">
+
+
+      <div class="product-gallery">
+
+        <div class="image-container">
+
+          <span class="preview-label">
+            PRODUCT PREVIEW
+          </span>
+
+          <img
+            class="main-image"
+            [src]="selectedImage"
+            [alt]="product.name">
+
+          <div class="image-actions">
+
+            <button mat-stroked-button disabled>
+              <mat-icon>view_in_ar</mat-icon>
+              View in AR
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="thumbnails">
+
+          @for (image of product.productImages; track $index) {
+
+            <button
+              class="thumbnail"
+              [class.selected]="selectedImage === image.url"
+              (click)="selectImage(image.url)">
+
+              <img
+                [src]="image.url"
+                [alt]="product.name">
+
+            </button>
+
+          }
+
+        </div>
+
+      </div>
+
+
+      <div class="product-information">
+
+        <span class="collection-label">
+          VANTA COLLECTION
+        </span>
+
+        <h1>{{ product.name }}</h1>
+
+        <p class="product-description">
+          {{ product.description }}
+        </p>
+
+        <div class="separator"></div>
+
+        <div class="product-price">
+          ${{ product.price }}
+        </div>
+
+        <p class="price-note">
+          Tax calculated at checkout.
+        </p>
+
+        <div class="stock-info">
+
+          @if (product.stock > 0) {
+
+            <span class="stock-dot"></span>
+            In stock — {{ product.stock }} available
+
+          } @else {
+
+            <span class="out-of-stock">
+              Out of stock
+            </span>
+
+          }
+
+        </div>
+
+        <div class="purchase-actions">
+
+          <div class="quantity-selector">
+
+            <button mat-icon-button
+                    (click)="decreaseQuantity()"
+                    [disabled]="quantity <= 1">
+              <mat-icon>remove</mat-icon>
+            </button>
+
+            <span>{{ quantity }}</span>
+
+            <button mat-icon-button
+                    (click)="increaseQuantity()"
+                    [disabled]="quantity >= product.stock">
+              <mat-icon>add</mat-icon>
+            </button>
+
+          </div>
+
+          <button mat-flat-button
+                  class="add-to-bag"
+                  disabled>
+
+            <mat-icon>shopping_bag</mat-icon>
+
+            Add to bag —
+            ${{ (product.price * quantity).toFixed(2) }}
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="product-details">
+
+      <div class="details-header">
+        The details
+      </div>
+
+      <h2>Every detail. A different feeling.</h2>
+
+      <p>{{ product.description }}</p>
+
+    </div>
+
+  </section>
+
+}

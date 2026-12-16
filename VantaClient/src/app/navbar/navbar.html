@@ -1,25 +1,114 @@
-
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
   <div class="container-fluid">
+
     <a class="navbar-brand" routerLink="">
-  <img src="/img/vanta.svg" alt="VANTA">
-</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <img src="/img/vanta.svg" alt="VANTA">
+    </a>
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+
       <span class="navbar-toggler-icon"></span>
+
     </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+    <div class="collapse navbar-collapse"
+      id="navbarSupportedContent">
+
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" routerLink="">Home</a>
-          <li class="nav-item">
-          <a class="nav-link active" aria-current="page" routerLink="cart">Cart</a>
+          <a class="nav-link active" routerLink="">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" routerLink="cart">Cart</a>
         </li>
 
       </ul>
+
       <form class="d-flex" role="search">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-        <button class="btn btn-outline-success" type="submit">Search</button>
+        <input class="form-control me-2"
+          type="search"
+          placeholder="Search"
+          aria-label="Search"/>
+
+        <button class="btn btn-outline-success" type="submit">
+          Search
+        </button>
       </form>
+
+      @if (currentUser) {
+
+        <button mat-button
+          class="account-button ms-lg-3"
+          [matMenuTriggerFor]="accountMenu">
+
+          <mat-icon>person_outline</mat-icon>
+
+          {{ currentUser.firstName }}
+
+          <mat-icon>expand_more</mat-icon>
+
+        </button>
+
+        <mat-menu #accountMenu="matMenu">
+
+          <div class="account-info">
+
+            <strong>
+              {{ currentUser.firstName }}
+              {{ currentUser.lastName }}
+            </strong>
+
+            <small>{{ currentUser.email }}</small>
+
+          </div>
+
+          <hr class="menu-divider">
+
+          <button mat-menu-item>
+            <mat-icon>person_outline</mat-icon>
+            <span>My Profile</span>
+          </button>
+
+          <button mat-menu-item>
+            <mat-icon>inventory_2</mat-icon>
+            <span>My Orders</span>
+          </button>
+
+          <button mat-menu-item>
+            <mat-icon>location_on</mat-icon>
+            <span>My Addresses</span>
+          </button>
+
+          <hr class="menu-divider">
+
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Logout</span>
+          </button>
+
+        </mat-menu>
+
+      } 
+      @else 
+      {
+
+        <button mat-icon-button
+          class="account-button ms-lg-3"
+          (click)="openAuthDialog()">
+
+          <mat-icon>person_outline</mat-icon>
+
+        </button>
+
+      }
+
     </div>
   </div>
 </nav>

@@ -81,6 +81,9 @@ export class CreateProduct implements OnInit {
       }
 
     });
+
+    this.dialogRef.close();
+
   }
 
   onFilesSelected(event: Event): void {

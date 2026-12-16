@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VantaAPI.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bac5ba1b1d150cef6b3388aa0510223ec1e41492")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3f256325da4f8ea023ae85ecdc5363f3e4536639")]
 [assembly: System.Reflection.AssemblyProductAttribute("VantaAPI.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VantaAPI.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

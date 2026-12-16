@@ -4,12 +4,14 @@
 
   <mat-form-field>
     <mat-label>Name</mat-label>
-    <input matInput>
+    <input matInput [(ngModel)]="name">
   </mat-form-field>
 
   <mat-form-field>
     <mat-label>Description</mat-label>
-    <textarea matInput rows="3"></textarea>
+    <textarea matInput rows="3"
+      [(ngModel)]="description">
+    </textarea>
   </mat-form-field>
 
 </mat-dialog-content>
@@ -20,7 +22,9 @@
     Cancel
   </button>
 
-  <button mat-flat-button>
+  <button mat-flat-button
+    (click)="create()"
+    [disabled]="!name.trim()">
     Create Category
   </button>
 

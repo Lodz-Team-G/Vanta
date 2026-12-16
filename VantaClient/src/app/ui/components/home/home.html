@@ -5,11 +5,36 @@
     <h1>Extraordinary. Every day.</h1>
   </div>
 
+
+  <div class="product-grid">
+
+    @for (product of products; track product.id) {
+
+      <div class="product-card">
+
+        <img
+          [src]="product.productImages?.[0]?.url
+            || '/img/placeholder.png'"
+          [alt]="product.name">
+
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <span>{{ product.price }} $</span>
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
   <div class="category-grid">
 
     <button mat-button class="category-card"
             routerLink="/products"
             [queryParams]="{ category: 'mouse' }">
+
       <mat-icon class="category-icon">mouse</mat-icon>
 
       <div class="category-info">
@@ -18,11 +43,13 @@
       </div>
 
       <mat-icon class="arrow">north_east</mat-icon>
+
     </button>
 
     <button mat-button class="category-card"
             routerLink="/products"
             [queryParams]="{ category: 'cup' }">
+
       <mat-icon class="category-icon">coffee</mat-icon>
 
       <div class="category-info">
@@ -31,12 +58,16 @@
       </div>
 
       <mat-icon class="arrow">north_east</mat-icon>
+
     </button>
 
     <button mat-button class="category-card"
             routerLink="/products"
             [queryParams]="{ category: 'gaming-desk' }">
-      <mat-icon class="category-icon">desktop_windows</mat-icon>
+
+      <mat-icon class="category-icon">
+        desktop_windows
+      </mat-icon>
 
       <div class="category-info">
         <h3>Gaming Desk</h3>
@@ -44,14 +75,64 @@
       </div>
 
       <mat-icon class="arrow">north_east</mat-icon>
+
     </button>
 
   </div>
 
-  <div class="empty-collection">
-    <mat-icon>inventory_2</mat-icon>
-    <h2>Something great is coming.</h2>
-    <p>Our collection is coming soon.</p>
+
+  @if (products.length === 0) {
+
+    <div class="empty-collection">
+      <mat-icon>inventory_2</mat-icon>
+      <h2>Something great is coming.</h2>
+      <p>Our collection is coming soon.</p>
+    </div>
+
+  }
+
+
+
+  <section class="store-rating">
+
+  <div class="rating-left">
+
+    <span class="section-label">
+      THE VANTA EXPERIENCE
+    </span>
+
+    <h2>4.4 <span>/ 5</span></h2>
+
+    <div class="rating-stars">
+      <mat-icon>star</mat-icon>
+      <mat-icon>star</mat-icon>
+      <mat-icon>star</mat-icon>
+      <mat-icon>star</mat-icon>
+      <mat-icon>star_half</mat-icon>
+    </div>
+
+    <p>Sample store rating</p>
+
   </div>
+
+  <div class="rating-divider"></div>
+
+  <div class="rating-right">
+
+    <mat-icon class="quote-icon">format_quote</mat-icon>
+
+    <blockquote>
+      With Vanta's AR technology, I can see how
+      products look in my space before placing
+      an order.
+    </blockquote>
+
+    <span class="review-author">
+      — Akhat
+    </span>
+
+  </div>
+
+</section>
 
 </section>

@@ -10,7 +10,7 @@ namespace VantaAPI.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ProductController : ControllerBase
+    public class ProductsController : ControllerBase
     {
         readonly private IProductReadRepository _productReadRepository;
         readonly private IProductWriteRepository _productWriteRepository;
@@ -18,15 +18,19 @@ namespace VantaAPI.API.Controllers
         readonly private IProductImageWriteRepository _productWriteImageRepository;
         readonly private IProductImageReadRepository _productImageReadRepository;
 
-        public ProductController(
+        readonly private ICategoryReadRepository _categoryReadRepository;
+
+        public ProductsController(
             IProductWriteRepository productWriteRepository,
-            IProductReadRepository productReadRepository, IProductImageWriteRepository productImageWriteRepository, IProductImageReadRepository productImageReadRepository)
+            IProductReadRepository productReadRepository, IProductImageWriteRepository productImageWriteRepository, IProductImageReadRepository productImageReadRepository, ICategoryReadRepository categoryReadRepository)
         {
             _productReadRepository = productReadRepository;
             _productWriteRepository = productWriteRepository;
 
             _productImageReadRepository = productImageReadRepository;
             _productWriteImageRepository = productImageWriteRepository;
+            _categoryReadRepository = categoryReadRepository;
+
         }
 
         [HttpGet]
@@ -39,13 +43,24 @@ namespace VantaAPI.API.Controllers
         [HttpPost]
         public async Task<IActionResult> Post(VM_Create_Product model)
         {
+
+            if (model.CategoryId.HasValue)
+            {
+                var exists = await _categoryReadRepository
+                    .GetAll()
+                    .AnyAsync(c => c.Id == model.CategoryId.Value);
+
+                if (!exists)
+                    return BadRequest("Category not found.");
+            }
+
             await _productWriteRepository.AddAsync(new()
             {
                 Name = model.Name,
                 Description = model.Description,
                 Price = model.Price,
                 Stock = model.Stock,
-
+                CategoryId = model.CategoryId,
 
 
                 ProductImages = model.Images.Select(image => new ProductImage
@@ -76,6 +91,7 @@ namespace VantaAPI.API.Controllers
             product.Description = model.Description;
             product.Price = model.Price;
             product.Stock = model.Stock;
+            product.CategoryId = model.CategoryId;
 
             product.ProductImages.Clear();
 

@@ -1,20 +1,62 @@
-import { Component, inject, Inject } from '@angular/core';
+import { Component, inject, Inject, OnInit } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
-import { Create} from './dialogs/create/create';
+import { CreateProduct} from './dialogs/create-Product/createProduct';
+import { CreateCategory } from './dialogs/create-category/create-category';
+import { MatTabsModule } from '@angular/material/tabs';
+import { HttpClient } from '@angular/common/http';
+
+
 
 @Component({
   selector: 'app-products',
-  imports: [MatDialogModule, MatButtonModule, Create],
+  imports: [MatDialogModule, MatButtonModule, CreateProduct, MatTabsModule],
   templateUrl: './products.html',
   styleUrl: './products.scss',
 })
-export class Products {
-  private dialog = inject(MatDialog)
-  
+export class Products implements OnInit
+{
+  private http = inject(HttpClient);
+   private dialog = inject(MatDialog)
+
+  products: any[] = [];
+  categories: any[] = [];
+
+  ngOnInit(): void 
+  {
+    this.getProducts();
+    this.getCategories();
+
+  }
+
+  getProducts(): void {
+  this.http.get<any[]>(
+    'https://localhost:7165/api/products'
+  ).subscribe(data => {
+    this.products = data;
+  });
+  }
+
+getCategories(): void {
+  this.http.get<any[]>(
+    'https://localhost:7165/api/categories'
+  ).subscribe(data => {
+    this.categories = data;
+  });
+}
+
+  openCreateCategoryDialog() 
+  {
+    this.dialog.open(CreateCategory, {
+      width: '100px',
+      maxWidth: '95vw'
+      });
+  }
+    
+    
   openCreateProductDialog(): void 
   {
-    this.dialog.open(Create, {
+    this.dialog.open(CreateProduct, {
       width: '100px',
       maxWidth: '95vw'
       });

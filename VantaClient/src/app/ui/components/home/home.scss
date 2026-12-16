@@ -127,3 +127,159 @@
     font-size: 26px;
   }
 }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.product-card {
+  background: #111720;
+  border: 1px solid #252b35;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: 0.2s ease;
+
+  &:hover {
+    border-color: #76bfc4;
+    transform: translateY(-4px);
+  }
+
+  img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    background: #090d13;
+  }
+}
+
+.product-info {
+  padding: 20px;
+
+  h3 {
+    color: #f4f4f4;
+    font-size: 18px;
+  }
+
+  p {
+    color: #959ba5;
+    font-size: 13px;
+  }
+
+  span {
+    color: #76bfc4;
+    font-size: 18px;
+  }
+}
+
+.empty-collection {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.store-rating {
+  display: grid;
+  grid-template-columns: 1fr 1px 2fr;
+  align-items: center;
+  gap: 50px;
+
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 45px 40px;
+  border-top: 1px solid #252b35;
+}
+
+.rating-left {
+  text-align: center;
+
+  h2 {
+    color: #f4f4f4;
+    font-size: 40px;
+    font-weight: 400;
+    margin: 15px 0 10px;
+
+    span {
+      font-size: 20px;
+      color: #959ba5;
+    }
+  }
+
+  p {
+    color: #959ba5;
+    font-size: 12px;
+    margin-top: 12px;
+  }
+}
+
+.rating-stars {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+
+  mat-icon {
+    color: #76bfc4;
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.rating-divider {
+  width: 1px;
+  height: 140px;
+  background-color: #252b35;
+}
+
+.rating-right {
+  max-width: 650px;
+
+  .quote-icon {
+    color: #76bfc4;
+    font-size: 42px;
+    width: 42px;
+    height: 42px;
+  }
+
+  blockquote {
+    color: #f4f4f4;
+    font-size: 21px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.7;
+    margin: 10px 0 20px;
+  }
+
+  .review-author {
+    color: #959ba5;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 768px) {
+  .store-rating {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 30px 20px;
+  }
+
+  .rating-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .rating-right {
+    text-align: center;
+
+    blockquote {
+      font-size: 18px;
+    }
+  }
+}

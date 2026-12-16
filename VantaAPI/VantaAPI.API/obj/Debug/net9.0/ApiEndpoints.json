@@ -1,8 +1,8 @@
 [
   {
-    "ContainingType": "VantaAPI.API.Controllers.ProductController",
-    "Method": "GetProduct",
-    "RelativePath": "api/Product",
+    "ContainingType": "VantaAPI.API.Controllers.CategoriesController",
+    "Method": "Get",
+    "RelativePath": "api/Categories",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -10,9 +10,88 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "VantaAPI.API.Controllers.ProductController",
+    "ContainingType": "VantaAPI.API.Controllers.CategoriesController",
     "Method": "Post",
-    "RelativePath": "api/Product",
+    "RelativePath": "api/Categories",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "VantaAPI.Application.ViewModels.Category.VM_Create_Category",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "VantaAPI.API.Controllers.CategoriesController",
+    "Method": "GetById",
+    "RelativePath": "api/Categories/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "VantaAPI.API.Controllers.CategoriesController",
+    "Method": "Put",
+    "RelativePath": "api/Categories/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "model",
+        "Type": "VantaAPI.Application.ViewModels.Category.VM_Update_Category",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "VantaAPI.API.Controllers.CategoriesController",
+    "Method": "Delete",
+    "RelativePath": "api/Categories/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "VantaAPI.API.Controllers.ProductsController",
+    "Method": "GetProduct",
+    "RelativePath": "api/Products",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "VantaAPI.API.Controllers.ProductsController",
+    "Method": "Post",
+    "RelativePath": "api/Products",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -26,9 +105,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "VantaAPI.API.Controllers.ProductController",
+    "ContainingType": "VantaAPI.API.Controllers.ProductsController",
     "Method": "Put",
-    "RelativePath": "api/Product",
+    "RelativePath": "api/Products",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -42,9 +121,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "VantaAPI.API.Controllers.ProductController",
+    "ContainingType": "VantaAPI.API.Controllers.ProductsController",
     "Method": "Delete",
-    "RelativePath": "api/Product/{id}",
+    "RelativePath": "api/Products/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,

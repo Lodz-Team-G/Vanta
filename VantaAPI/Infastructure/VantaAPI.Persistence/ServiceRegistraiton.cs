@@ -37,6 +37,9 @@ namespace VantaAPI.Persistence
             serviceCollection.AddScoped<IProductImageReadRepository, ProductImageReadRepository>();
             serviceCollection.AddScoped<IProductImageWriteRepository, ProductImageWriteRepository>();
 
+            serviceCollection.AddScoped<ICategoryWriteRepository, CategoryWriteRepository>();
+            serviceCollection.AddScoped<ICategoryReadRepository, CategoryReadRepository>();
+
             serviceCollection.AddScoped<IOrderReadRepository, OrderReadRepository>();
             serviceCollection.AddScoped<IOrderWriteRepository, OrderWriteRepository>();
         }

@@ -13,8 +13,8 @@ namespace VantaAPI.Domain.Entities
         public string Description { get; set; }
         public int Stock {  get; set; }
         public long Price { get; set; }
-
-
+        public Guid? CategoryId { get; set; }
+        public Category? Category { get; set; }
         public ICollection<CartItem> CartItems { get; set; }
             = new List<CartItem>();
 

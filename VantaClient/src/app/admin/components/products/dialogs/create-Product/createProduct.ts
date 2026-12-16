@@ -7,13 +7,13 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
-  selector: 'app-create',
+  selector: 'app-create-product',
   imports: [MatButtonModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatIcon],
-  templateUrl: './create.html',
-  styleUrl: './create.scss',
+  templateUrl: './createProduct.html',
+  styleUrl: './createProduct.scss',
 })
-export class Create {
-  private dialogRef = inject(MatDialogRef<Create>);
+export class CreateProduct {
+  private dialogRef = inject(MatDialogRef<CreateProduct>);
 
   selectedImages: File[] = [];
 

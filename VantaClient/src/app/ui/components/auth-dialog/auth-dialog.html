@@ -1,0 +1,197 @@
+<div class="auth-container">
+
+  <button mat-icon-button
+    class="close-button"
+    aria-label="Close dialog"
+    [disabled]="isLoading"
+    (click)="close()">
+
+    <mat-icon>close</mat-icon>
+
+  </button>
+
+  <div class="brand">
+    <img src="/img/vanta.svg" alt="VANTA">
+  </div>
+
+  <div class="auth-header">
+
+    <h2>
+      {{ isLogin ? 'Welcome back' : 'Create your account' }}
+    </h2>
+
+    <p>
+      {{ isLogin
+        ? 'Sign in to your VANTA account.'
+        : 'Become a part of VANTA.' }}
+    </p>
+
+  </div>
+
+  <div class="auth-tabs">
+
+    <button
+      type="button"
+      [class.active]="isLogin"
+      [disabled]="isLoading"
+      (click)="!isLogin && toggleMode()">
+      Sign In
+    </button>
+
+    <button
+      type="button"
+      [class.active]="!isLogin"
+      [disabled]="isLoading"
+      (click)="isLogin && toggleMode()">
+      Register
+    </button>
+
+  </div>
+
+  <form #authForm="ngForm"
+    (ngSubmit)="isLogin ? login() : register()">
+
+    <div class="auth-form">
+
+      @if (!isLogin) {
+
+        <div class="name-row">
+
+          <mat-form-field appearance="outline">
+            <mat-label>First Name</mat-label>
+
+            <input matInput
+              name="firstName"
+              autocomplete="given-name"
+              [(ngModel)]="firstName"
+              required>
+
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Last Name</mat-label>
+
+            <input matInput
+              name="lastName"
+              autocomplete="family-name"
+              [(ngModel)]="lastName"
+              required>
+
+          </mat-form-field>
+
+        </div>
+
+      }
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Email Address</mat-label>
+
+        <input matInput
+          type="email"
+          name="email"
+          autocomplete="email"
+          [(ngModel)]="email"
+          required
+          email>
+
+        <mat-icon matSuffix>mail_outline</mat-icon>
+
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Password</mat-label>
+
+        <input matInput
+          [type]="hidePassword ? 'password' : 'text'"
+          name="password"
+          [autocomplete]="isLogin ? 'current-password' : 'new-password'"
+          [(ngModel)]="password"
+          required>
+
+        <button mat-icon-button
+          matSuffix
+          type="button"
+          aria-label="Toggle password visibility"
+          (click)="hidePassword = !hidePassword">
+
+          <mat-icon>
+            {{ hidePassword ? 'visibility_off' : 'visibility' }}
+          </mat-icon>
+
+        </button>
+
+      </mat-form-field>
+
+      @if (!isLogin) {
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Confirm Password</mat-label>
+
+          <input matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            name="confirmPassword"
+            autocomplete="new-password"
+            [(ngModel)]="confirmPassword"
+            required>
+
+        </mat-form-field>
+
+        <p class="password-hint">
+          Use at least 8 characters.
+        </p>
+
+      }
+
+      @if (errorMessage) {
+
+        <div class="error-message" role="alert">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+      }
+
+      <button mat-flat-button
+        class="submit-button"
+        type="submit"
+        [disabled]="authForm.invalid ||
+                    isLoading ||
+                    (!isLogin &&
+                      (!firstName.trim() ||
+                       !lastName.trim() ||
+                       password.length < 8 ||
+                       password !== confirmPassword))">
+
+        {{ isLoading
+          ? 'Please wait...'
+          : isLogin ? 'Sign In' : 'Create Account' }}
+
+      </button>
+
+    </div>
+
+  </form>
+
+  <div class="auth-footer">
+
+    <span>
+      {{ isLogin
+        ? "Don't have an account?"
+        : "Already have an account?" }}
+    </span>
+
+    <button
+      type="button"
+      [disabled]="isLoading"
+      (click)="toggleMode()">
+
+      {{ isLogin ? 'Register' : 'Sign In' }}
+
+    </button>
+
+  </div>
+
+</div>

@@ -209,5 +209,21 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "VantaAPI.API.Controllers.UsersController",
+    "Method": "Login",
+    "RelativePath": "api/Users/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "VantaAPI.Application.ViewModels.Users.VM_Login_User",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
   }
 ]

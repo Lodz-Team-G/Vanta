@@ -20,7 +20,9 @@
     Cancel
   </button>
 
-  <button mat-flat-button (click)="createCategory()">
+  <button mat-flat-button
+          (click)="create()"
+          [disabled]="!name.trim()">
     Create Category
   </button>
 

@@ -36,19 +36,45 @@
         <div class="image-container">
 
           <span class="preview-label">
-            PRODUCT PREVIEW
+            {{ show3D ? '3D INTERACTIVE PREVIEW' : 'PRODUCT PREVIEW' }}
           </span>
 
-          <img
-            class="main-image"
-            [src]="selectedImage"
-            [alt]="product.name">
+          @if (show3D && modelUrl) {
+            <model-viewer
+              class="main-model"
+              [attr.src]="modelUrl"
+              [attr.alt]="product.name"
+              camera-controls
+              auto-rotate
+              ar
+              ar-modes="webxr scene-viewer quick-look"
+              environment-image="neutral"
+              exposure="1.1"
+              shadow-intensity="1"
+              interaction-prompt="auto">
+              </model-viewer>
+          } @else {
+            <img
+              class="main-image"
+              [src]="selectedImage"
+              [alt]="product.name">
+          }
 
           <div class="image-actions">
 
-            <button mat-stroked-button disabled>
-              <mat-icon>view_in_ar</mat-icon>
-              View in AR
+            <button
+              mat-stroked-button
+              [disabled]="!modelUrl"
+              (click)="toggle3D()">
+              <mat-icon>{{ show3D ? 'image' : 'view_in_ar' }}</mat-icon>
+              {{ show3D ? 'View Image' : 'View in 3D' }}
+            </button>
+            <button
+              mat-stroked-button
+              [disabled]="!modelUrl"
+              (click)="toggleQrModal()">
+              <mat-icon>qr_code_2</mat-icon>
+              Mobile AR
             </button>
 
           </div>
@@ -58,19 +84,15 @@
         <div class="thumbnails">
 
           @for (image of product.productImages; track $index) {
-
-            <button
-              class="thumbnail"
-              [class.selected]="selectedImage === image.url"
-              (click)="selectImage(image.url)">
-
-              <img
-                [src]="image.url"
-                [alt]="product.name">
-
-            </button>
-
-          }
+  <button
+    class="thumbnail"
+    [class.selected]="selectedImage === (image.imageUrl || image.url)"
+    (click)="selectImage(image.imageUrl || image.url)">
+    <img
+      [src]="image.imageUrl || image.url"
+      [alt]="product.name">
+  </button>
+}
 
         </div>
 
@@ -92,7 +114,7 @@
         <div class="separator"></div>
 
         <div class="product-price">
-          ${{ product.price }}
+          {{ product.price }} PLN
         </div>
 
         <p class="price-note">
@@ -138,12 +160,16 @@
 
           <button mat-flat-button
                   class="add-to-bag"
-                  disabled>
+                  [disabled]="product.stock <= 0 || quantity < 1"
+                  (click)="addToBag()">
 
-            <mat-icon>shopping_bag</mat-icon>
+            <mat-icon>{{ addedToBag ? 'check' : 'shopping_bag' }}</mat-icon>
 
-            Add to bag —
-            ${{ (product.price * quantity).toFixed(2) }}
+            @if (addedToBag) {
+              Added to bag
+            } @else {
+              Add to bag — {{ (product.price * quantity).toFixed(2) }} PLN
+            }
 
           </button>
 
@@ -165,7 +191,26 @@
       <p>{{ product.description }}</p>
 
     </div>
+    @if (showQrModal) {
+      <div class="qr-modal-backdrop" (click)="toggleQrModal()">
+        <div class="qr-modal" (click)="$event.stopPropagation()">
+          <div class="qr-header">
+            <h3>View in Mobile AR</h3>
+            <button mat-icon-button (click)="toggleQrModal()">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
 
+          <p class="qr-subtitle">
+            Scan with your phone camera to open <strong>{{ product.name }}</strong> in 3D &amp; AR.
+          </p>
+
+          <div class="qr-box">
+            <img [src]="qrCodeUrl" [alt]="product.name + ' AR QR Code'">
+          </div>
+        </div>
+      </div>
+    }
   </section>
 
 }

@@ -13,14 +13,15 @@
            [routerLink]="['/product', product.id]">
 
         <img
-          [src]="product.productImages?.[0]?.url
+          [src]="product.productImages?.[0]?.imageUrl
+            || product.productImages?.[0]?.url
             || '/img/placeholder.png'"
           [alt]="product.name">
 
         <div class="product-info">
           <h3>{{ product.name }}</h3>
           <p>{{ product.description }}</p>
-          <span>{{ product.price }} $</span>
+          <span>{{ product.price }} PLN</span>
         </div>
 
       </div>
@@ -31,52 +32,22 @@
 
   <div class="category-grid">
 
-    <button mat-button class="category-card"
-            routerLink="/product"
-            [queryParams]="{ category: 'mouse' }">
+    @for (category of categories; track category.id) {
+      <button mat-button class="category-card"
+              routerLink="/products"
+              [queryParams]="{ category: category.id }">
 
-      <mat-icon class="category-icon">mouse</mat-icon>
+        <mat-icon class="category-icon">{{ getCategoryIcon(category.name) }}</mat-icon>
 
-      <div class="category-info">
-        <h3>Mouse</h3>
-        <p>Precision in every move.</p>
-      </div>
+        <div class="category-info">
+          <h3>{{ category.name }}</h3>
+          <p>{{ category.description }}</p>
+        </div>
 
-      <mat-icon class="arrow">north_east</mat-icon>
+        <mat-icon class="arrow">north_east</mat-icon>
 
-    </button>
-
-    <button mat-button class="category-card"
-            routerLink="/product"
-            [queryParams]="{ category: 'cup' }">
-
-      <mat-icon class="category-icon">coffee</mat-icon>
-
-      <div class="category-info">
-        <h3>Cup</h3>
-        <p>Enjoy the little moments.</p>
-      </div>
-
-      <mat-icon class="arrow">north_east</mat-icon>
-
-    </button>
-
-    <button mat-button class="category-card"
-            routerLink="/products"
-            [queryParams]="{ category: 'gaming-desk' }">
-
-      <mat-icon class="category-icon">
-        desktop_windows
-      </mat-icon>
-
-      <div class="category-info">
-        <h3>Gaming Desk</h3>
-        <p>Elevate your setup.</p>
-      </div>
-
-      <mat-icon class="arrow">north_east</mat-icon>
-
-    </button>
+      </button>
+    }
 
   </div>
 

@@ -31,7 +31,7 @@ export class Products implements OnInit
 
   getProducts(): void {
   this.http.get<any[]>(
-    'https://localhost:7165/api/products'
+    'https://vanta-api-8pf6.onrender.com/api/products'
   ).subscribe(data => {
     this.products = data;
   });
@@ -39,7 +39,7 @@ export class Products implements OnInit
 
 getCategories(): void {
   this.http.get<any[]>(
-    'https://localhost:7165/api/categories'
+    'https://vanta-api-8pf6.onrender.com/api/categories'
   ).subscribe(data => {
     this.categories = data;
   });

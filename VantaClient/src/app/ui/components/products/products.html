@@ -1,1 +1,66 @@
-<p>products works!</p>
+<section class="catalog-page">
+  <div class="catalog-header">
+    <div>
+      <span class="section-label">VANTA CATALOG</span>
+      <h1>All Products</h1>
+    </div>
+
+    <div class="category-filters">
+      <button
+        class="filter-chip"
+        [class.active]="!selectedCategory"
+        (click)="selectCategory('')">
+        All ({{ allProducts.length }})
+      </button>
+
+      @for (cat of categories; track cat.id) {
+        <button
+          class="filter-chip"
+          [class.active]="selectedCategory === cat.id"
+          (click)="selectCategory(cat.id)">
+          {{ cat.name }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (searchQuery) {
+    <div class="search-banner">
+      <span>Results for "<strong>{{ searchQuery }}</strong>"</span>
+      <button mat-button (click)="clearFilters()">Clear</button>
+    </div>
+  }
+
+  @if (loading) {
+    <div class="state-box">
+      <mat-icon>hourglass_empty</mat-icon>
+      <p>Loading products...</p>
+    </div>
+  } @else if (filteredProducts.length === 0) {
+    <div class="state-box">
+      <mat-icon>inventory_2</mat-icon>
+      <h2>No products found.</h2>
+      <button mat-stroked-button (click)="clearFilters()">Show All Products</button>
+    </div>
+  } @else {
+    <div class="catalog-grid">
+      @for (product of filteredProducts; track product.id) {
+        <div class="product-card" [routerLink]="['/product', product.id]">
+          <div class="card-image">
+            <img [src]="getMainImage(product)" [alt]="product.name">
+            <span class="badge-3d">3D / AR</span>
+          </div>
+
+          <div class="card-body">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <div class="card-footer">
+              <span class="price">{{ product.price } PLN}</span>
+              <span class="stock">{{ product.stock > 0 ? 'In stock' : 'Out of stock' }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

@@ -1,1 +1,37 @@
-<p>dashboard works!</p>
+<section class="admin-dashboard">
+  <div class="header">
+    <h1>Admin Dashboard</h1>
+    <p>Live overview of VANTA store inventory.</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <mat-icon>inventory_2</mat-icon>
+      <div>
+        <span class="label">Total Products</span>
+        <h2>{{ loading ? '...' : totalProducts }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <mat-icon>category</mat-icon>
+      <div>
+        <span class="label">Categories</span>
+        <h2>{{ loading ? '...' : totalCategories }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <mat-icon>warehouse</mat-icon>    
+      <div>
+        <span class="label">Total Units in Stock</span>
+        <h2>{{ loading ? '...' : totalStock }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <a mat-flat-button routerLink="/admin/products">Manage Products &amp; Categories</a>
+    <a mat-stroked-button routerLink="/">View Live Storefront</a>
+  </div>
+</section>

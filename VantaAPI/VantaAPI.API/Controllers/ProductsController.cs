@@ -34,25 +34,31 @@ namespace VantaAPI.API.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetProduct()
-        {
-                var products = await _productReadRepository.GetAll().Include(p => p.ProductImages).ToListAsync(); 
-                return Ok(products);
-        }
+public async Task<IActionResult> GetProduct()
+{
+    var products = await _productReadRepository
+        .GetAll()
+        .Include(p => p.ProductImages)
+        .Include(p => p.ProductModel)
+        .ToListAsync();
 
-        [HttpGet("{id:guid}")]
-        public async Task<IActionResult> GetProductById(Guid id)
-        {
-            var product = await _productReadRepository
-                .GetAll()
-                .Include(p => p.ProductImages)
-                .FirstOrDefaultAsync(p => p.Id == id);
+    return Ok(products);
+}
 
-            if (product == null)
-                return NotFound();
+[HttpGet("{id:guid}")]
+public async Task<IActionResult> GetProductById(Guid id)
+{
+    var product = await _productReadRepository
+        .GetAll()
+        .Include(p => p.ProductImages)
+        .Include(p => p.ProductModel)
+        .FirstOrDefaultAsync(p => p.Id == id);
 
-            return Ok(product);
-        }
+    if (product == null)
+        return NotFound();
+
+    return Ok(product);
+}
 
         [HttpPost]
         public async Task<IActionResult> Post(VM_Create_Product model)
@@ -69,23 +75,20 @@ namespace VantaAPI.API.Controllers
             }
 
             await _productWriteRepository.AddAsync(new()
-            {
-                Name = model.Name,
-                Description = model.Description,
-                Price = model.Price,
-                Stock = model.Stock,
-                CategoryId = model.CategoryId,
+{
+    Name = model.Name,
+    Description = model.Description,
+    Price = model.Price,
+    Stock = model.Stock,
+    CategoryId = model.CategoryId,
+    ProductImages = model.Images?.Select(image => new ProductImage
+{
+    ImageUrl = image.ImageUrl,
+    IsMain = image.IsMain
+}).ToList() ?? new List<ProductImage>()
+});
 
-
-                ProductImages = model.Images.Select(image => new ProductImage
-                {
-                    ImageUrl = image.ImageUrl,
-                    IsMain = image.IsMain
-
-                }).ToList()
-            });
-
-            await _productWriteRepository.SaveAsync();
+await _productWriteRepository.SaveAsync();
 
             return StatusCode((int)HttpStatusCode.Created);
         }
@@ -109,14 +112,17 @@ namespace VantaAPI.API.Controllers
 
             product.ProductImages.Clear();
 
-            foreach (var image in model.Images)
-            {
-                product.ProductImages.Add(new ProductImage
-                {
-                    ImageUrl = image.ImageUrl,
-                    IsMain = image.IsMain
-                });
-            }
+            if (model.Images != null)
+{
+    foreach (var image in model.Images)
+    {
+        product.ProductImages.Add(new ProductImage
+        {
+            ImageUrl = image.ImageUrl,
+            IsMain = image.IsMain
+        });
+    }
+}
 
             await _productWriteRepository.SaveAsync();
 

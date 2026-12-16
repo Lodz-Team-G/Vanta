@@ -1,8 +1,9 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { HttpClientService } from '../../../../services/common/http-client-service';
+import { CartService } from '../../../../services/common/cart.service';
 
 @Component({
   selector: 'app-product',
@@ -11,6 +12,7 @@ import { HttpClientService } from '../../../../services/common/http-client-servi
     MatIconModule,
     MatButtonModule
   ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './product.html',
   styleUrl: './product.scss',
 })
@@ -18,19 +20,26 @@ export class Product implements OnInit {
 
   private route = inject(ActivatedRoute);
   private httpClientService = inject(HttpClientService);
+  private cartService = inject(CartService);
+  private initialView3D: boolean = false;
 
   product: any = null;
   productId: string = '';
   selectedImage: string = '';
+  modelUrl: string = '';
+  show3D: boolean = false;
   quantity: number = 1;
+  addedToBag: boolean = false;
+  showQrModal: boolean = false;
+  qrCodeUrl: string = '';
 
   loading: boolean = true;
   error: boolean = false;
 
   ngOnInit(): void {
+    this.initialView3D = this.route.snapshot.queryParamMap.get('view') === '3d';
 
     this.route.paramMap.subscribe(params => {
-
       this.productId = params.get('id') || '';
 
       if (this.productId) {
@@ -39,64 +48,92 @@ export class Product implements OnInit {
         this.loading = false;
         this.error = true;
       }
-
     });
   }
 
   getProduct(id: string): void {
-
     this.loading = true;
     this.error = false;
 
     this.httpClientService.get<any>({
-      controller: "products"
+      controller: 'products'
     }, id).subscribe({
-
       next: (product) => {
-
         this.product = product;
 
-        this.selectedImage =
-          product.productImages?.[0]?.url
-          || '/img/placeholder.png';
+        const mainImg = product.productImages?.find((img: any) => img.isMain) || product.productImages?.[0];
+        this.selectedImage = mainImg?.imageUrl || mainImg?.url || '/img/placeholder.png';
 
+        this.modelUrl = this.resolveModelUrl(product);
+        this.show3D = this.initialView3D && !!this.modelUrl;
         this.quantity = product.stock > 0 ? 1 : 0;
-
         this.loading = false;
-
-        console.log(this.product);
       },
-
       error: (error) => {
-
         console.error(error);
-
         this.loading = false;
         this.error = true;
-
       }
-
     });
+  }
+
+  private resolveModelUrl(product: any): string {
+    const apiUrl = product.modelUrl || product.productModel?.modelUrl;
+    if (apiUrl) return apiUrl;
+
+    const name = (product.name || '').toLowerCase();
+
+    if (name.includes('desk')) return '/models/gaming-desk.glb';
+    if (name.includes('headphone')) return '/models/headphone.glb';
+    if (name.includes('mouse')) return '/models/mouse.glb';
+    if (name.includes('chair')) return '/models/folding-camping-chair.glb';
+    if (name.includes('stool')) return '/models/counter-height-stool.glb';
+    if (name.includes('winter') || name.includes('hat') || name.includes('beanie')) return '/models/winter-hat.glb';
+    if (name.includes('cap')) return '/models/cap.glb';
+    if (name.includes('cup') || name.includes('mug')) return '/models/cup2.glb';
+    if (name.includes('light') || name.includes('lamp')) return '/models/light.glb';
+    if (name.includes('ball')) return '/models/ball.glb';
+
+    return '';
   }
 
   selectImage(url: string): void {
     this.selectedImage = url;
+    this.show3D = false;
+  }
+
+  toggle3D(): void {
+    if (this.modelUrl) {
+      this.show3D = !this.show3D;
+    }
   }
 
   increaseQuantity(): void {
-
     if (this.quantity < this.product.stock) {
       this.quantity++;
     }
-
   }
 
   decreaseQuantity(): void {
-
     if (this.quantity > 1) {
       this.quantity--;
     }
-
   }
 
+  addToBag(): void {
+    if (!this.product || (Number(this.product.stock) || 0) <= 0 || this.quantity <= 0) return;
+    this.cartService.addItem(this.product, this.quantity, this.selectedImage);
+    this.addedToBag = true;
+    setTimeout(() => (this.addedToBag = false), 2000);
+  }
+
+  toggleQrModal(): void {
+    this.showQrModal = !this.showQrModal;
+
+    if (this.showQrModal && typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('view', '3d');
+      this.qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=${encodeURIComponent(url.toString())}`;
+    }
+  }
 }

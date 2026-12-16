@@ -14,12 +14,11 @@ declare var $: any;
   imports: [RouterOutlet, Components, AdminLayout, Admin, RouterLink,  AppFooter, Navbar],
   templateUrl: './app.html',
   styleUrl: './app.scss',
-  providers: [{provide: "baseUrl", useValue: "https://localhost:7165", multi:true},]
 })
 export class App  implements  OnInit 
 {
   ngOnInit(): void {    
-    $.get("https://localhost:7165/api/users")
+    $.get("https://vanta-api-8pf6.onrender.com/api/users")
   }
   protected readonly title = signal('VantaClient');
 }

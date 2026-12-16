@@ -13,6 +13,7 @@ export const routes: Routes =
     {path:'', component:Home},
     {path:'cart', component:Cart},
     {path:'products', component:Products},
-    {path: 'product/:id',  component: Product}
+    {path: 'product/:id',  component: Product},
+    { path: '**', redirectTo: '' }
     
 ];

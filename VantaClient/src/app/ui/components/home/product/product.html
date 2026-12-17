@@ -42,17 +42,25 @@
           @if (show3D && modelUrl) {
             <model-viewer
               class="main-model"
+              [class.ar-landing]="isArLanding"
               [attr.src]="modelUrl"
               [attr.alt]="product.name"
               camera-controls
               auto-rotate
               ar
-              ar-modes="webxr scene-viewer quick-look"
+              ar-modes="scene-viewer webxr quick-look"
+              ar-scale="auto"
               environment-image="neutral"
               exposure="1.1"
               shadow-intensity="1"
               interaction-prompt="auto">
-              </model-viewer>
+
+              <button slot="ar-button" class="ar-launch-btn">
+                <mat-icon>view_in_ar</mat-icon>
+                View in Your Space (AR)
+              </button>
+
+            </model-viewer>
           } @else {
             <img
               class="main-image"

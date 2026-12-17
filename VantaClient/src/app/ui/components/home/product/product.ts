@@ -26,6 +26,7 @@ export class Product implements OnInit {
   private httpClientService = inject(HttpClientService);
   private cartService = inject(CartService);
   private initialView3D: boolean = false;
+  isArLanding: boolean = false;
 
   product: any = null;
   productId: string = '';
@@ -41,8 +42,9 @@ export class Product implements OnInit {
   error: boolean = false;
 
   ngOnInit(): void {
-    this.initialView3D = this.route.snapshot.queryParamMap.get('view') === '3d';
-
+    const view = this.route.snapshot.queryParamMap.get('view');
+    this.initialView3D = view === '3d' || view === 'ar';
+    this.isArLanding = view === 'ar';
     this.route.paramMap.subscribe(params => {
       this.productId = params.get('id') || '';
 
@@ -137,7 +139,7 @@ export class Product implements OnInit {
 
     if (this.showQrModal && typeof window !== 'undefined') {
       const url = new URL(window.location.href);
-      url.searchParams.set('view', '3d');
+      url.searchParams.set('view', 'ar');
       this.qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=${encodeURIComponent(url.toString())}`;
     }
   }

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef, ChangeDetectorRef, inject, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -8,6 +8,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { AuthService } from '../../../../services/common/auth.service';
 import { AuthDialog } from '../../auth-dialog/auth-dialog';
 import { ProductMeta, calcDiscountedPrice, getProductMeta } from '../../../../services/common/product-meta';
+
 
 @Component({
   selector: 'app-product',
@@ -20,7 +21,7 @@ import { ProductMeta, calcDiscountedPrice, getProductMeta } from '../../../../se
   templateUrl: './product.html',
   styleUrl: './product.scss',
 })
-export class Product implements OnInit {
+export class Product implements OnInit, OnDestroy {
 
   private route = inject(ActivatedRoute);
   private httpClientService = inject(HttpClientService);
@@ -162,5 +163,50 @@ export class Product implements OnInit {
 
   openAuthDialog(): void {
     this.dialog.open(AuthDialog, { width: '450px', maxWidth: '95vw' });
+  }
+  @ViewChild('arVideo') arVideoRef?: ElementRef<HTMLVideoElement>;
+  private cdr = inject(ChangeDetectorRef);
+  private cameraStream: MediaStream | null = null;
+  cameraArActive: boolean = false;
+  cameraError: string = '';
+
+  ngOnDestroy(): void {
+    this.stopCameraAr();
+  }
+
+  async startCameraAr(): Promise<void> {
+    if (!this.modelUrl || typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
+      this.cameraError = 'Camera is not supported in this browser.';
+      return;
+    }
+
+    this.cameraError = '';
+
+    try {
+      this.cameraStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' } },
+        audio: false
+      });
+
+      this.cameraArActive = true;
+      this.cdr.detectChanges();
+
+      const video = this.arVideoRef?.nativeElement;
+      if (video) {
+        video.srcObject = this.cameraStream;
+        await video.play().catch(() => {});
+      }
+    } catch {
+      this.cameraError = 'Camera permission denied or no camera available.';
+      this.stopCameraAr();
+    }
+  }
+
+  stopCameraAr(): void {
+    if (this.cameraStream) {
+      this.cameraStream.getTracks().forEach(track => track.stop());
+      this.cameraStream = null;
+    }
+    this.cameraArActive = false;
   }
 }

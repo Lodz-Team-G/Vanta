@@ -77,6 +77,16 @@
               <mat-icon>{{ show3D ? 'image' : 'view_in_ar' }}</mat-icon>
               {{ show3D ? 'View Image' : 'View in 3D' }}
             </button>
+
+            <button
+              mat-flat-button
+              class="camera-ar-btn"
+              [disabled]="!modelUrl"
+              (click)="startCameraAr()">
+              <mat-icon>photo_camera</mat-icon>
+              Camera AR
+            </button>
+
             <button
               mat-stroked-button
               [disabled]="!modelUrl"
@@ -86,6 +96,10 @@
             </button>
 
           </div>
+
+          @if (cameraError) {
+            <p class="camera-error">{{ cameraError }}</p>
+          }
 
         </div>
 
@@ -233,7 +247,7 @@
       <p>{{ product.description }}</p>
 
     </div>
-    @if (showQrModal) {
+@if (showQrModal) {
       <div class="qr-modal-backdrop" (click)="toggleQrModal()">
         <div class="qr-modal" (click)="$event.stopPropagation()">
           <div class="qr-header">
@@ -250,6 +264,34 @@
           <div class="qr-box">
             <img [src]="qrCodeUrl" [alt]="product.name + ' AR QR Code'">
           </div>
+        </div>
+      </div>
+    }
+
+    @if (cameraArActive) {
+      <div class="camera-ar-overlay">
+        <video #arVideo class="camera-ar-video" autoplay muted playsinline></video>
+
+        <model-viewer
+          class="camera-ar-model"
+          [attr.src]="modelUrl"
+          [attr.alt]="product.name"
+          camera-controls
+          environment-image="neutral"
+          exposure="1.1"
+          shadow-intensity="0.6"
+          interaction-prompt="none">
+        </model-viewer>
+
+        <div class="camera-ar-topbar">
+          <span class="camera-ar-badge">LIVE AR · {{ product.name }}</span>
+          <button mat-icon-button class="camera-ar-close" (click)="stopCameraAr()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
+        <div class="camera-ar-hint">
+          Drag to rotate · Pinch to resize
         </div>
       </div>
     }

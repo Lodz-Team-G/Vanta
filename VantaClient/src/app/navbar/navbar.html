@@ -56,31 +56,17 @@
 
         <mat-menu #accountMenu="matMenu">
           <div class="account-info">
-            <strong>
-              {{ currentUser.firstName }}
-              {{ currentUser.lastName }}
-            </strong>
+            <strong>{{ currentUser.firstName }} {{ currentUser.lastName }}</strong>
             <small>{{ currentUser.email }}</small>
+            <span class="subscriber-pill">Subscriber · Discounts Active</span>
           </div>
 
           <hr class="menu-divider">
 
-          <button mat-menu-item>
-            <mat-icon>person_outline</mat-icon>
-            <span>My Profile</span>
+          <button mat-menu-item routerLink="/cart">
+            <mat-icon>shopping_bag</mat-icon>
+            <span>My Cart ({{ cartService.totalItems() }})</span>
           </button>
-
-          <button mat-menu-item>
-            <mat-icon>inventory_2</mat-icon>
-            <span>My Orders</span>
-          </button>
-
-          <button mat-menu-item>
-            <mat-icon>location_on</mat-icon>
-            <span>My Addresses</span>
-          </button>
-
-          <hr class="menu-divider">
 
           <button mat-menu-item (click)="logout()">
             <mat-icon>logout</mat-icon>

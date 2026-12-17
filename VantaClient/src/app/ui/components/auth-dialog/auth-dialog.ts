@@ -6,6 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { FormsModule } from '@angular/forms';
 import { HttpClientService } from '../../../services/common/http-client-service';
+import { AuthService } from '../../../services/common/auth.service';
 
 @Component({
   selector: 'app-auth-dialog',
@@ -24,6 +25,7 @@ export class AuthDialog {
 
   private dialogRef = inject(MatDialogRef<AuthDialog>);
   private httpClientService = inject(HttpClientService);
+  private authService = inject(AuthService);
 
   isLogin: boolean = true;
   isLoading: boolean = false;
@@ -46,7 +48,6 @@ export class AuthDialog {
   }
 
   login(): void {
-
     if (this.isLoading) return;
 
     this.isLoading = true;
@@ -58,39 +59,35 @@ export class AuthDialog {
     };
 
     this.httpClientService.post<any>({
-      controller: "users",
-      action: "login"
+      controller: 'users',
+      action: 'login'
     }, user).subscribe({
-
       next: (response) => {
+        this.isLoading = false;
         this.saveUser(response);
         this.dialogRef.close(true);
       },
-
       error: (error) => {
         this.isLoading = false;
-
-        this.errorMessage = error.status === 401
-          ? "Invalid email or password."
-          : "Login failed. Please try again.";
+        this.errorMessage = error?.status === 401
+          ? 'Invalid email or password.'
+          : 'Login failed. Please try again.';
       }
-
     });
   }
 
   register(): void {
-
     if (this.isLoading) return;
 
     this.errorMessage = '';
 
     if (this.password.length < 8) {
-      this.errorMessage = "Password must contain at least 8 characters.";
+      this.errorMessage = 'Password must contain at least 8 characters.';
       return;
     }
 
     if (this.password !== this.confirmPassword) {
-      this.errorMessage = "Passwords do not match.";
+      this.errorMessage = 'Passwords do not match.';
       return;
     }
 
@@ -104,35 +101,29 @@ export class AuthDialog {
     };
 
     this.httpClientService.post<any>({
-      controller: "users"
+      controller: 'users'
     }, user).subscribe({
-
       next: (response) => {
+        this.isLoading = false;
         this.saveUser(response);
         this.dialogRef.close(true);
       },
-
       error: (error) => {
         this.isLoading = false;
-
-        this.errorMessage = error.status === 409
-          ? "Email already exists."
-          : "Registration failed. Please try again.";
+        this.errorMessage = error?.status === 409
+          ? 'Email already exists.'
+          : 'Registration failed. Please try again.';
       }
-
     });
   }
 
   private saveUser(response: any): void {
-
-    const user = {
+    this.authService.setUser({
       id: response.id,
       firstName: response.firstName,
       lastName: response.lastName,
       email: response.email
-    };
-
-    localStorage.setItem("user", JSON.stringify(user));
+    });
   }
 
   close(): void {

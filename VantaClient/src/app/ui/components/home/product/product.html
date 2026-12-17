@@ -114,8 +114,42 @@
         <div class="separator"></div>
 
         <div class="product-price">
-          {{ product.price }} PLN
+          @if (authService.isLoggedIn() && productMeta) {
+            <span class="old-price">{{ product.price }} PLN</span>
+            <span class="new-price">{{ subscriberPrice.toFixed(2) }} PLN</span>
+          } @else {
+            {{ product.price }} PLN
+          }
         </div>
+
+        @if (productMeta) {
+          <div class="subscriber-offer">
+            <span class="discount-badge">-{{ productMeta.discount }}% SUBSCRIBER</span>
+            @if (authService.isLoggedIn()) {
+              <span>Subscriber discount applied!</span>
+            } @else {
+              <span>
+                Member price: <strong>{{ subscriberPrice.toFixed(2) }} PLN</strong> ·
+                <button type="button" class="inline-signin" (click)="openAuthDialog()">Sign in</button>
+              </span>
+            }
+          </div>
+
+          <div class="product-specs">
+            <div class="spec-row">
+              <span class="spec-label">Size</span>
+              <span class="spec-value">{{ productMeta.size }}</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Colours</span>
+              <div class="colour-chips">
+                @for (c of productMeta.colours; track c) {
+                  <span class="colour-chip">{{ c }}</span>
+                }
+              </div>
+            </div>
+          </div>
+        }
 
         <p class="price-note">
           Tax calculated at checkout.
@@ -168,7 +202,7 @@
             @if (addedToBag) {
               Added to bag
             } @else {
-              Add to bag — {{ (product.price * quantity).toFixed(2) }} PLN
+              Add to bag — {{ (effectivePrice * quantity).toFixed(2) }} PLN
             }
 
           </button>

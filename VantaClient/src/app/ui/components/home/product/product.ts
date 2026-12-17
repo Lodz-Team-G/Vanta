@@ -4,6 +4,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { HttpClientService } from '../../../../services/common/http-client-service';
 import { CartService } from '../../../../services/common/cart.service';
+import { MatDialog } from '@angular/material/dialog';
+import { AuthService } from '../../../../services/common/auth.service';
+import { AuthDialog } from '../../auth-dialog/auth-dialog';
+import { ProductMeta, calcDiscountedPrice, getProductMeta } from '../../../../services/common/product-meta';
 
 @Component({
   selector: 'app-product',
@@ -65,6 +69,7 @@ export class Product implements OnInit {
         this.selectedImage = mainImg?.imageUrl || mainImg?.url || '/img/placeholder.png';
 
         this.modelUrl = this.resolveModelUrl(product);
+        this.productMeta = getProductMeta(product?.name);
         this.show3D = this.initialView3D && !!this.modelUrl;
         this.quantity = product.stock > 0 ? 1 : 0;
         this.loading = false;
@@ -135,5 +140,25 @@ export class Product implements OnInit {
       url.searchParams.set('view', '3d');
       this.qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=${encodeURIComponent(url.toString())}`;
     }
+  }
+
+  private dialog = inject(MatDialog);
+  authService = inject(AuthService);
+  productMeta: ProductMeta | null = null;
+
+  get subscriberPrice(): number {
+    if (!this.product || !this.productMeta) return Number(this.product?.price) || 0;
+    return calcDiscountedPrice(Number(this.product.price) || 0, this.productMeta.discount);
+  }
+
+  get effectivePrice(): number {
+    if (this.authService.isLoggedIn() && this.productMeta) {
+      return this.subscriberPrice;
+    }
+    return Number(this.product?.price) || 0;
+  }
+
+  openAuthDialog(): void {
+    this.dialog.open(AuthDialog, { width: '450px', maxWidth: '95vw' });
   }
 }

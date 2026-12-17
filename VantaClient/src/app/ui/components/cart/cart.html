@@ -29,7 +29,12 @@
 
             <div class="item-details">
               <a class="item-name" [routerLink]="['/product', item.id]">{{ item.name }}</a>
-              <span class="unit-price">{{ item.price.toFixed(2) }} PLN each</span>
+              <span class="unit-price">
+                {{ getUnitPrice(item.name, item.price).toFixed(2) }} PLN each
+                @if (authService.isLoggedIn() && getDiscount(item.name) > 0) {
+                  <small style="color: #76bfc4;">(-{{ getDiscount(item.name) }}%)</small>
+                }
+              </span>
             </div>
 
             <div class="item-controls">
@@ -45,7 +50,7 @@
                 </button>
               </div>
 
-              <span class="line-total">{{ (item.price * item.quantity).toFixed(2) }} PLN</span>
+              <span class="line-total">{{ (getUnitPrice(item.name, item.price) * item.quantity).toFixed(2) }} PLN</span>
 
               <button mat-icon-button class="remove-btn" (click)="remove(item.id)">
                 <mat-icon>delete_outline</mat-icon>
@@ -68,11 +73,25 @@
           <span class="free">Free</span>
         </div>
 
+        @if (authService.isLoggedIn() && subscriberSavings > 0) {
+          <div class="summary-row" style="color: #76bfc4;">
+            <span>Subscriber Discount</span>
+            <span>-{{ subscriberSavings.toFixed(2) }} PLN</span>
+          </div>
+        } @else if (!authService.isLoggedIn() && potentialSavings > 0) {
+          <div class="summary-row" style="font-size: 13px; color: #9aa7b8;">
+            <span>Sign in to save {{ potentialSavings.toFixed(2) }} PLN</span>
+            <button mat-button style="color: #76bfc4; min-width: auto; padding: 0 4px;" (click)="openAuthDialog()">
+              Sign In
+            </button>
+          </div>
+        }
+
         <div class="summary-divider"></div>
 
         <div class="summary-row total">
           <span>Total</span>
-          <span>{{ cartService.subtotal().toFixed(2) }} PLN</span>
+          <span>{{ finalTotal.toFixed(2) }} PLN</span>
         </div>
 
         <button mat-flat-button class="checkout-btn" (click)="checkout()">

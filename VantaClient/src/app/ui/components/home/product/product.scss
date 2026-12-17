@@ -374,3 +374,94 @@
     }
   }
 }
+
+.old-price {
+  text-decoration: line-through;
+  color: #7c8798;
+  font-size: 18px;
+  margin-right: 10px;
+}
+
+.new-price {
+  color: #76bfc4;
+}
+
+.subscriber-offer {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #b7c2d0;
+
+  strong {
+    color: #76bfc4;
+  }
+
+  .discount-badge {
+    background: #76bfc422;
+    color: #76bfc4;
+    border: 1px solid #76bfc455;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .inline-signin {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #76bfc4;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
+
+.product-specs {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: #111720;
+  border: 1px solid #252b35;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .spec-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .spec-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #8f9bad;
+  }
+
+  .spec-value {
+    font-size: 14px;
+    color: #f4f4f4;
+  }
+
+  .colour-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .colour-chip {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #090d13;
+    border: 1px solid #252b35;
+    color: #d6dde6;
+  }
+}

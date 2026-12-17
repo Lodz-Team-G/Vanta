@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { CartService } from '../services/common/cart.service';
+import { AuthService } from '../services/common/auth.service';
 import { AuthDialog } from '../ui/components/auth-dialog/auth-dialog';
 
 @Component({
@@ -21,16 +22,16 @@ import { AuthDialog } from '../ui/components/auth-dialog/auth-dialog';
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })
-export class Navbar implements OnInit {
+export class Navbar {
   private router = inject(Router);
   private dialog = inject(MatDialog);
   cartService = inject(CartService);
+  authService = inject(AuthService);
 
   searchTerm: string = '';
-  currentUser: any = null;
 
-  ngOnInit(): void {
-    this.loadUser();
+  get currentUser() {
+    return this.authService.user();
   }
 
   onSearch(): void {
@@ -40,27 +41,14 @@ export class Navbar implements OnInit {
     });
   }
 
-  loadUser(): void {
-    if (typeof window === 'undefined') return;
-    const user = localStorage.getItem('user');
-    this.currentUser = user ? JSON.parse(user) : null;
-  }
-
   openAuthDialog(): void {
-    const dialogRef = this.dialog.open(AuthDialog, {
+    this.dialog.open(AuthDialog, {
       width: '450px',
       maxWidth: '95vw'
-    });
-
-    dialogRef.afterClosed().subscribe(() => {
-      this.loadUser();
     });
   }
 
   logout(): void {
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('user');
-    }
-    this.currentUser = null;
+    this.authService.logout();
   }
 }
